@@ -1,0 +1,7 @@
+{
+  "game": "minisudoku",
+  "source": "samples/minisudoku_01.webp",
+  "grid": ["..21..", ".6..3.", ".1..4.", "2....5", "1....6", ".2345."],
+  "expected_partial": ["..21..", ".61532", ".16243", "234615", "1..326", "623451"],
+  "human_seconds": null
+}

@@ -1,0 +1,8 @@
+{
+  "game": "wend",
+  "source": "samples/wend_01.webp",
+  "grid": ["OZENC", "O##IE", "ZZ#ZZ", "AS##A", "JIZEM"],
+  "lengths": [4, 4, 4, 4, 4],
+  "expected_words": ["JAZZ", "MAZE", "OOZE", "SIZE", "ZINC"],
+  "human_seconds": 15
+}

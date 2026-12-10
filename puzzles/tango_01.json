@@ -1,0 +1,11 @@
+{
+  "game": "tango",
+  "source": "samples/tango_01.webp",
+  "grid": ["MM....", "M.....", "SS....", ".M....", "MM....", "......"],
+  "constraints": [
+    [1, 4, 1, 5, "x"], [1, 4, 2, 4, "="], [2, 4, 3, 4, "x"], [3, 4, 3, 5, "x"],
+    [3, 5, 4, 5, "="], [4, 5, 5, 5, "x"], [5, 4, 5, 5, "="]
+  ],
+  "expected": ["MMSSMS", "MSSMSM", "SSMMSM", "SMMSMS", "MMSMSS", "SSMSMM"],
+  "human_seconds": 19
+}
