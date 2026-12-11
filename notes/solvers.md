@@ -17,6 +17,17 @@ Own solvers live in `solvers/` (plus `queens/`). Check them all with
 | Crossclimb | - | needs a language model for the clues | | |
 | Pinpoint | - | needs a language model | | |
 
+### Tango, human-style (`solvers/tango_human.py`, `explain_tango.py`)
+Player's own rules first (tier 1), then line logic (tier 2), then "try it" (tier 3), search last.
+Each piece is logged with the rule that placed it. tango_01: solved by tier 1 alone, 19 steps, 0.4 ms.
+
+`experiments/tango_rules.py`, 300 + 300 generated puzzles (2026-12-11):
+
+| | tier 1 alone | + line logic | + try it | guessing |
+|---|---|---|---|---|
+| generous (8.5 givens + 14 signs) | 79% | 16% | 5% | 0% |
+| minimal (4.1 givens + 5.7 signs) | 13% | 51% | 37% | 0% |
+
 Wend needs the word list: `scripts/fetch_wordlist.sh` (not stored in the repo).
 
 ## Existing open-source solvers (checked 2026-12-10)
