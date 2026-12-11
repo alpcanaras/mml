@@ -6,7 +6,7 @@
 | Tango | tap once = sun, twice = moon | 28 cells, 40 taps | 19 s |
 | Mini Sudoku | tap cell, then tap digit on the keypad | 22 cells, 44 taps | ~36 s |
 | Zip | one continuous drag | 1 drag, 16 corner points | ? |
-| Patches | drag per rectangle (to confirm: corner to corner?) | 6 drags | 6 s |
+| Patches | drag per rectangle, corner to opposite corner, from any corner | 6 drags | 6 s |
 | Wend | drag per word, first letter to last | 5 drags | 15 s |
 | Sumbreak | swipe a tile onto its neighbour; result lands where the swipe ends | 8 swipes (3x3), 15 swipes (4x4) | 41 s (4x4, 2026-12-11) |
 | Crossclimb | type words on the keyboard, drag rows to reorder | - | 28 s |
@@ -15,11 +15,14 @@
 ## Open questions
 - Queens: how fast can a double tap be and still give a queen? Unknown; plan to spend
   one daily game deliberately tuning tap timing.
-- Mini Sudoku: can a digit be picked first and then several cells tapped? Probably yes,
-  to be checked in the app (would cut 44 taps to ~28: 22 cells + 6 digit picks).
-- Patches: must a drag start at the clue cell? Being checked.
 
 ## Answered
+- Mini Sudoku (2026-12-11): cell first, then the digit. A digit cannot be picked first and
+  then put in several cells, so it stays 2 taps per empty cell (44 on the sample), with a hop
+  between the board and the keypad every time.
+- Patches (2026-12-11): a drag can start anywhere; what counts is the finished rectangle, which
+  must cover its clue cell and match the clue's shape and size. So each rectangle can be dragged
+  from whichever corner is closest, and the rectangles can be done in any order.
 - Sumbreak (2026-12-11): a swipe; the result lands at the end of the swipe
   (1 -> 1 leaves _ 2, 1 <- 1 leaves 2 _). Same for wildcards.
 
