@@ -5,7 +5,7 @@
 | Queens | tap once = X, twice = queen | 8 queens x 2 = 16 taps | 12 s |
 | Tango | tap once = sun, twice = moon | 28 cells, 40 taps | 19 s |
 | Mini Sudoku | tap cell, then tap digit on the keypad | 22 cells, 44 taps | ~36 s |
-| Zip | one continuous drag | 1 drag, 16 corner points | ? |
+| Zip | one continuous drag | 1 drag, 16 corner points (27 on a 7x7 HARD board) | 18 s (7x7 HARD, 2026-12-11) |
 | Patches | drag per rectangle, corner to opposite corner, from any corner | 6 drags | 6 s |
 | Wend | drag per word, first letter to last | 5 drags | 15 s |
 | Sumbreak | swipe a tile onto its neighbour; result lands where the swipe ends | 8 swipes (3x3), 15 swipes (4x4) | 41 s (4x4, 2026-12-11) |
@@ -33,6 +33,11 @@
   - Reset asks for confirmation in a dialog; the timer seemed to pause while it was open (~1 s)
   - after ~7 s without a move a "Want some inspiration? Use a hint" banner appears
   - the winning merge is covered by the end animation (the last tile grows in the middle)
+
+- Zip, from the 2026-12-11 recording:
+  - dragging back along the line erases it cell by cell; that is how the player backtracks
+  - the line turns blue when solved, then a results screen follows
+  - after the daily game a "bonus" Zip may be offered (some numbers hidden); not part of the daily, ignored
 
 ## Win signals
 - Queens: crowns turn gold; Reset / Undo / Hint grey out.

@@ -42,6 +42,24 @@ From a screen recording; every move rebuilt with `video/sumbreak_moves.py`.
   connected halves with equal sums, then halve again. Two equal neighbours are only a real pair if
   they sit in the same group.
 
+### Zip, real 7x7 HARD board (2026-12-11, `puzzles/zip_02.json`)
+From a screen recording. Reader and solver both correct; unique path, solved in 16 ms, one drag
+through 27 corners (48 steps, roughly 46 cm of line drawn on the phone).
+
+The player's 18 s, from the video:
+- four attempts; the first started about 1.5 s in
+- attempts 1 and 3: 2 -> 3 in a straight line. That leaves the two cells above that line, closed
+  in by the walls, unreachable. The path has to wiggle up through them.
+- attempt 2: wiggle right, but 3 -> 4 along the bottom row. That strands the bottom-right corner,
+  whose only neighbours are 5 and the bottom row, so the bottom row belongs to the 4 -> 5 stretch.
+- attempt 4: careful 1 -> 3 (about 2.5 s for 9 cells), then the remaining 40 cells in about 3 s
+  (around 14 cells, roughly 13 cm, per second).
+- Rules this suggests: (1) a corner cell with two free neighbours must be passed straight through,
+  between those two; (2) a pocket behind walls must be entered on the way between the numbers it
+  touches.
+- Caution for future analysis: which cells are covered is not enough to judge an attempt; the order
+  matters (attempt 2 covered exactly the right cells in the wrong order).
+
 Wend needs the word list: `scripts/fetch_wordlist.sh` (not stored in the repo).
 
 ## Screen readers (2026-12-11)
