@@ -1,9 +1,11 @@
 """Sumbreak: merge tiles until one is left.
 
-Rules (from public rule write-ups; wildcard behaviour still to be confirmed in the app)
-  - two equal numbers that touch (not diagonally) merge into their sum;
-    the tile that moved leaves an empty square, the sum sits on the target
-  - a wildcard such as 'x2' or '+3' merges with any touching number and applies its operation
+Rules
+  - two equal numbers that touch (not diagonally) merge into their sum
+  - input is a swipe from one tile onto its neighbour; the result always lands
+    where the swipe ends and the start square empties  (1 -> 1 gives _ 2, 1 <- 1 gives 2 _)
+  - a wildcard such as 'x2' or '+3' merges with any touching number and applies its
+    operation; the same swipe-direction rule decides where the result lands
   - tiles never slide, and nothing merges across an empty square
   - goal: exactly one tile left
 
