@@ -4,3 +4,4 @@ out/
 data/downloads/
 private/
 .DS_Store
+bin/

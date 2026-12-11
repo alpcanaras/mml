@@ -1,0 +1,167 @@
+"""Shared pieces for reading game boards from screenshots."""
+import json
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+OCR_BIN = ROOT / "bin" / "ocr"          # built from tools/ocr.swift (Apple Vision)
+
+GAMES = ["mini sudoku", "sumbreak", "crossclimb", "pinpoint", "patches", "queens", "tango", "wend", "zip"]
+
+
+def load(path):
+    return np.array(Image.open(path).convert("RGB"))
+
+
+def find_board(rgb):
+    """Largest roughly square outline in the upper part of the screen = the board.
+    Returns (x, y, w, h) of the area inside the frame line."""
+    g = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    H, W = g.shape
+    edges = cv2.dilate(cv2.Canny(g, 10, 40), np.ones((3, 3), np.uint8))
+    contours, _ = cv2.findContours(edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    best = None
+    for c in contours:
+        x, y, w, h = cv2.boundingRect(c)
+        if w > 0.6 * W and 0.8 < w / h < 1.25 and y < 0.7 * H:
+            if best is None or w * h > best[2] * best[3]:
+                best = (x, y, w, h)
+    if best is None:
+        raise ValueError("board not found")
+    x, y, w, h = best
+    t = max(2, w // 200)                    # step inside the frame line
+    return x + t, y + t, w - 2 * t, h - 2 * t
+
+
+def grid_size(rgb, box, lo=4, hi=12, need=0.3):
+    """Largest N whose N-1 inner grid lines all show up as edges (rows and columns)."""
+    x, y, w, h = box
+    g = cv2.cvtColor(rgb[y:y + h, x:x + w], cv2.COLOR_RGB2GRAY)
+    e = cv2.Canny(g, 10, 40) > 0
+    cols, rows = e.mean(axis=0), e.mean(axis=1)
+
+    def ok(profile, n):
+        size = len(profile)
+        return all(profile[max(0, round(k * size / n) - 4):round(k * size / n) + 5].max() >= need
+                   for k in range(1, n))
+
+    for n in range(hi, lo - 1, -1):
+        if ok(cols, n) and ok(rows, n):
+            return n
+    raise ValueError("grid size not found")
+
+
+def cell_rect(box, n, r, c, inset=0.0):
+    """Pixel rectangle of cell (r, c); inset shrinks it on every side (fraction of a cell)."""
+    x, y, w, h = box
+    cw, ch = w / n, h / n
+    return (int(x + (c + inset) * cw), int(y + (r + inset) * ch),
+            max(1, int(cw * (1 - 2 * inset))), max(1, int(ch * (1 - 2 * inset))))
+
+
+def cell_center(box, n, r, c):
+    x, y, w, h = box
+    return x + (c + 0.5) * w / n, y + (r + 0.5) * h / n
+
+
+def crop(rgb, rect):
+    x, y, w, h = rect
+    return rgb[y:y + h, x:x + w]
+
+
+def run_ocr(image_path, rect=None):
+    args = [str(OCR_BIN), str(image_path)] + ([str(v) for v in rect] if rect else [])
+    out = subprocess.run(args, capture_output=True, text=True, check=True).stdout
+    return [json.loads(line) for line in out.splitlines() if line.strip()]
+
+
+FIX_DIGITS = {"O": "0", "o": "0", "I": "1", "l": "1", "|": "1", "S": "5", "B": "8", "Z": "2", "z": "2"}
+FIX_LETTERS = {"0": "O", "1": "I", "|": "I", "5": "S", "8": "B", "2": "Z"}
+
+
+def glyph(rgb, rect, invert=False, height=64):
+    """Tight, crisp black-on-white crop of the ink in a rectangle, or None if it's blank."""
+    g = cv2.cvtColor(crop(rgb, rect), cv2.COLOR_RGB2GRAY)
+    if invert:
+        g = 255 - g
+    if int(g.max()) - int(g.min()) < 60:
+        return None
+    ink = g < (int(g.min()) + int(g.max())) // 2
+    ys, xs = np.nonzero(ink)
+    if len(xs) < 8:
+        return None
+    sub = np.where(ink[ys.min():ys.max() + 1, xs.min():xs.max() + 1], 0, 255).astype(np.uint8)
+    scale = height / sub.shape[0]
+    w = max(4, int(sub.shape[1] * scale))
+    sub = cv2.resize(sub, (w, height), interpolation=cv2.INTER_AREA)
+    return np.where(sub < 128, 0, 255).astype(np.uint8)
+
+
+def ocr_slots(rgb, rects, invert=False, mode="any", height=64, gap=22):
+    """Read the text in many small rectangles with ONE recognition call.
+
+    Each rectangle's ink is cropped tight and set in one line like a typed word, which the
+    recogniser reads far more reliably than scattered single characters. Its per-letter
+    positions are not reliable, so results are mapped back by ORDER:
+      letters/single digits: the i-th character belongs to the i-th rectangle
+      anything else: a separator letter 'K' is drawn between rectangles and the text is split on it
+    Returns one string per rectangle ('' = blank, '?' = could not read)."""
+    tiles = [glyph(rgb, rect, invert, height) for rect in rects]
+    present = [i for i, t in enumerate(tiles) if t is not None]
+    out = ["" for _ in rects]
+    if not present:
+        return out
+    split = mode != "letters" and mode != "digit"
+    sep_w = cv2.getTextSize("K", cv2.FONT_HERSHEY_SIMPLEX, 1.0, 3)[0][0]
+    sep_scale = height * 0.9 / cv2.getTextSize("K", cv2.FONT_HERSHEY_SIMPLEX, 1.0, 3)[0][1]
+    pad = 2 * height
+    width = pad * 2 + sum(tiles[i].shape[1] + gap for i in present) + (
+        len(present) * (int(sep_w * sep_scale) + gap) if split else 0)
+    canvas = np.full((height + 2 * pad, width), 255, np.uint8)
+    x = pad
+    for k, i in enumerate(present):
+        if split and k:
+            cv2.putText(canvas, "K", (x, pad + int(height * 0.95)), cv2.FONT_HERSHEY_SIMPLEX,
+                        sep_scale, 0, max(2, int(sep_scale * 3)), cv2.LINE_AA)
+            x += int(sep_w * sep_scale) + gap
+        t = tiles[i]
+        canvas[pad:pad + height, x:x + t.shape[1]] = t
+        x += t.shape[1] + gap
+    with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as f:
+        cv2.imwrite(f.name, canvas)
+        found = run_ocr(f.name)
+    Path(f.name).unlink(missing_ok=True)
+    line = "".join(o["text"] for o in sorted((o for o in found if o["kind"] == "text"),
+                                            key=lambda o: o["box"][0])).replace(" ", "")
+    tokens = [t for t in re.split("[KkКк]", line)] if split else list(line)
+    if len(tokens) != len(present):
+        for i in present:
+            out[i] = "?"
+        return out
+    for i, t in zip(present, tokens):
+        if mode in ("digits", "digit"):
+            t = "".join(FIX_DIGITS.get(ch, ch) for ch in t)
+        elif mode == "letters":
+            t = "".join(FIX_LETTERS.get(ch, ch) for ch in t).upper()
+        out[i] = t
+    return out
+
+
+def detect_game(rgb):
+    """Read the title at the top of the screen."""
+    H, W = rgb.shape[:2]
+    with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as f:
+        Image.fromarray(rgb[int(0.05 * H):int(0.13 * H)]).save(f.name)
+        found = run_ocr(f.name)
+    Path(f.name).unlink(missing_ok=True)
+    title = " ".join(o["text"] for o in found if o["kind"] == "text").lower()
+    for game in GAMES:
+        if game in title:
+            return game.replace(" ", "")
+    return None

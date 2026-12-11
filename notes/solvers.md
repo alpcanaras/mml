@@ -30,6 +30,21 @@ Each piece is logged with the rule that placed it. tango_01: solved by tier 1 al
 
 Wend needs the word list: `scripts/fetch_wordlist.sh` (not stored in the repo).
 
+## Screen readers (2026-12-11)
+
+`play.py <screenshot>`: detects the game from its title, reads the board, solves it and writes the
+moves (taps / drags in iPhone points) to `out/<name>_plan.json` plus a picture `out/<name>_plan.png`.
+`check_readers.py` compares every reader with the hand-typed puzzles: all 6 pass, Queens has its own reader.
+
+- Text (digits, letters) is read with Apple's Vision framework via `bin/ocr` (build: `scripts/build_ocr.sh`).
+  Scattered single characters are read badly, so each cell's ink is cropped tight and set side by
+  side like a typed word; results are mapped back by order (a separator letter splits multi-digit cells).
+- Colours/shapes without text recognition: Tango pieces (hue), Tango signs (dark centre = x),
+  Patches shapes (aspect + how full the box is), Wend walls (grey cells), Zip dots and walls.
+- Timing on the M2: game detection ~260 ms (one recognition call), board reading 5 ms (Tango) to ~300 ms
+  (games that need text). Next speed step: recognise digits/letters by template instead of Vision.
+- Tested on ONE screenshot per game so far; the recordings are the real test set.
+
 ## Existing open-source solvers (checked 2026-12-10)
 
 Usable code (license allows reuse):
