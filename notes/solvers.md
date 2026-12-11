@@ -10,7 +10,7 @@ Own solvers live in `solvers/` (plus `queens/`). Check them all with
 | Queens | `queens/solver.py` | row-by-row search + fastest tap order | 8x8, unique | 0.2 ms |
 | Tango | `solvers/tango.py` | cell-by-cell search with rule checks | 6x6, unique | 0.3 ms |
 | Mini Sudoku | `solvers/minisudoku.py` | most-constrained-cell-first search | 6x6, unique | 0.1 ms |
-| Zip | `solvers/zip_path.py` | path search, connectivity + dead-end cuts | 7x7, unique | 7 ms |
+| Zip | `solvers/zip_path.py` (+ `zip_human.py` rules first) | path search, connectivity + dead-end cuts | 7x7, unique | 7 ms |
 | Patches | `solvers/patches.py` | candidate rectangles + exact cover | 6x6, unique | 0.3 ms |
 | Sumbreak | `solvers/sumbreak.py` | move search with memory, connectivity cut | 3x3 / real 4x4 | 0.3 / 28 ms |
 | Wend | `solvers/wend.py` | trie walk + exact cover, ranked by word frequency | 5x5 (2 covers, best one correct) | 9 ms |
@@ -41,6 +41,31 @@ From a screen recording; every move rebuilt with `video/sumbreak_moves.py`.
 - Rule this suggests: work down from the total. Last tile = sum of the board, so first find the two
   connected halves with equal sums, then halve again. Two equal neighbours are only a real pair if
   they sit in the same group.
+
+### Zip, human-style (`solvers/zip_human.py`, `explain_zip.py`, 2026-12-11)
+The line is seen as links between cells. Tier 1 rules: cell full, corner rule (a cell with only as
+many open sides as links it needs uses them all), no loop, number order, pocket rule (a group of
+cells with one or two doors). Tier 2: try it. Last: search, with every closed side as a wall.
+The corner rule is the pocket rule for a pocket of one cell.
+
+| Board | Solved by | Links drawn by the corner rule | Time (plain search) |
+|---|---|---|---|
+| zip_02 (7x7 HARD) | rules alone, 19 steps | 48 of 48 | 1.3 ms (11.5 ms) |
+| zip_01 (7x7) | rules + 1 try | 48 of 48 | 4.6 ms (3.0 ms) |
+
+`experiments/zip_rules.py`, 30 + 30 generated 7x7 puzzles with every unneeded number removed
+(about 9-11 numbers, like the real ones; probably harder than LinkedIn's, which are made for people):
+
+| | rules alone | + try it | search | tries per board |
+|---|---|---|---|---|
+| with walls (avg 3.6) | 17% | 77% | 7% | 6.3 (6.4 without pocket rule) |
+| no walls | 3% | 83% | 13% | 7.7 (7.8 without pocket rule) |
+
+- The corner rule draws about 90% of all links; the pocket rule almost never fires (11 sides in
+  60 boards). Bigger pockets with only two doors are rare; one-cell pockets are the corner rule.
+- Speed: rules, then search (no try it) beats plain search: avg 13 vs 36 ms, slowest 41 vs 273 ms
+  (with walls); avg 35 vs 57 ms, slowest 206 vs 340 ms (no walls). `play.py` now uses it.
+  "Try it" is slow in Python (median 115-315 ms) and is only for explaining.
 
 ### Zip, real 7x7 HARD board (2026-12-11, `puzzles/zip_02.json`)
 From a screen recording. Reader and solver both correct; unique path, solved in 16 ms, one drag

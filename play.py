@@ -19,7 +19,7 @@ from queens.board_reader import read_board as read_queens
 from queens.solver import solve as solve_queens, tap_order
 from readers.common import cell_center, detect_game, load
 from readers.games import READERS
-from solvers import minisudoku, patches, sumbreak, tango, wend, zip_path
+from solvers import minisudoku, patches, sumbreak, tango, wend, zip_human, zip_path
 
 PHONE_POINTS = (440, 956)          # iPhone 16 Pro Max screen in points
 
@@ -65,7 +65,8 @@ def plan(game, rgb):
             moves += [("tap", cc(r, c), 1), ("tap", keys[d], 1)]
         return moves, "6x6"
     if game == "zip":
-        path = zip_path.solve(puzzle["rows"], puzzle["cols"], puzzle["numbers"], puzzle["walls"], limit=1)[0]
+        # corner/pocket rules first, then search: cuts the slowest boards from ~270 ms to ~40 ms
+        path = zip_human.solve(puzzle["rows"], puzzle["cols"], puzzle["numbers"], puzzle["walls"], tiers=1)[0]
         return [("drag", [cc(r, c) for r, c in zip_path.drag_points(path)])], f"{puzzle['rows']}x{puzzle['cols']}"
     if game == "patches":
         rects = patches.solve(puzzle["rows"], puzzle["cols"], puzzle["clues"], limit=1)[0]

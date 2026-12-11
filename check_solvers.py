@@ -6,7 +6,7 @@ import json
 import time
 from pathlib import Path
 
-from solvers import minisudoku, patches, sumbreak, tango, wend, zip_path
+from solvers import minisudoku, patches, sumbreak, tango, wend, zip_human, zip_path
 
 PUZZLES = Path(__file__).parent / "puzzles"
 
@@ -36,6 +36,10 @@ def check_zip(p):
     sols, ms = timed(zip_path.solve, p["rows"], p["cols"], p["numbers"], p["walls"])
     ok = len(sols) == 1 and [list(x) for x in sols[0]] == p["expected_path"]
     corners = zip_path.drag_points(sols[0]) if sols else []
+    # the rule-based solver must agree, both with "try it" and as rules-then-search
+    for tiers in (2, 1):
+        path, _, how = zip_human.solve(p["rows"], p["cols"], p["numbers"], p["walls"], tiers=tiers)
+        ok = ok and [list(x) for x in path] == p["expected_path"]
     return ok, ms, f"{len(sols)} solution(s); one drag through {len(corners)} corner points", [corners]
 
 
