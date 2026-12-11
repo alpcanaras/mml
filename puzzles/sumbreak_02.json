@@ -1,0 +1,7 @@
+{
+  "game": "sumbreak",
+  "source": "samples/sumbreak_02.png",
+  "grid": [[1, 1, 1, 1], [2, 1, 1, 4], [2, 8, 16, 8], [2, 4, 4, 8]],
+  "human_seconds": 41,
+  "note": "daily puzzle 2026-12-11, from a screen recording; first frame of the board"
+}

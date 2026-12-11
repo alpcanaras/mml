@@ -12,7 +12,7 @@ Own solvers live in `solvers/` (plus `queens/`). Check them all with
 | Mini Sudoku | `solvers/minisudoku.py` | most-constrained-cell-first search | 6x6, unique | 0.1 ms |
 | Zip | `solvers/zip_path.py` | path search, connectivity + dead-end cuts | 7x7, unique | 7 ms |
 | Patches | `solvers/patches.py` | candidate rectangles + exact cover | 6x6, unique | 0.3 ms |
-| Sumbreak | `solvers/sumbreak.py` | move search with memory, connectivity cut | 3x3 | 0.1 ms |
+| Sumbreak | `solvers/sumbreak.py` | move search with memory, connectivity cut | 3x3 / real 4x4 | 0.3 / 28 ms |
 | Wend | `solvers/wend.py` | trie walk + exact cover, ranked by word frequency | 5x5 (2 covers, best one correct) | 9 ms |
 | Crossclimb | - | needs a language model for the clues | | |
 | Pinpoint | - | needs a language model | | |
@@ -27,6 +27,20 @@ Each piece is logged with the rule that placed it. tango_01: solved by tier 1 al
 |---|---|---|---|---|
 | generous (8.5 givens + 14 signs) | 79% | 16% | 5% | 0% |
 | minimal (4.1 givens + 5.7 signs) | 13% | 51% | 37% | 0% |
+
+### Sumbreak, real 4x4 board (2026-12-11, `puzzles/sumbreak_02.json`)
+From a screen recording; every move rebuilt with `video/sumbreak_moves.py`.
+
+- 20 legal first swipes, only 5 keep the board winnable. Of 30,820 reachable positions, 200 are winnable.
+- 756,756 winning swipe orders, but all follow ONE plan (`experiments/sumbreak_plans.py`): the board
+  splits into two connected halves of 32, each into connected 16s, and so on down to 5 starting pairs.
+  For each starting pair only one swipe direction works (the result must land next to its next partner).
+- The player's first swipe (8 onto 8, bottom right) was already a dead end; 6 more moves and an Undo
+  later, Reset at 0:24. After the reset: no wrong move except one direction trap (16 landing at the
+  wrong end), undone after 3.7 s. Finished in 0:41.
+- Rule this suggests: work down from the total. Last tile = sum of the board, so first find the two
+  connected halves with equal sums, then halve again. Two equal neighbours are only a real pair if
+  they sit in the same group.
 
 Wend needs the word list: `scripts/fetch_wordlist.sh` (not stored in the repo).
 

@@ -8,7 +8,7 @@
 | Zip | one continuous drag | 1 drag, 16 corner points | ? |
 | Patches | drag per rectangle (to confirm: corner to corner?) | 6 drags | 6 s |
 | Wend | drag per word, first letter to last | 5 drags | 15 s |
-| Sumbreak | swipe a tile onto its neighbour; result lands where the swipe ends | 8 swipes | ? |
+| Sumbreak | swipe a tile onto its neighbour; result lands where the swipe ends | 8 swipes (3x3), 15 swipes (4x4) | 41 s (4x4, 2026-12-11) |
 | Crossclimb | type words on the keyboard, drag rows to reorder | - | 28 s |
 | Pinpoint | type a guess on the keyboard | - | - |
 
@@ -22,6 +22,14 @@
 ## Answered
 - Sumbreak (2026-12-11): a swipe; the result lands at the end of the swipe
   (1 -> 1 leaves _ 2, 1 <- 1 leaves 2 _). Same for wildcards.
+
+- Sumbreak, from the 2026-12-11 recording:
+  - the daily board was 4x4, numbers only (1, 2, 4, 8, 16), adding up to 64
+  - a merge animates for about 0.15-0.2 s; two swipes about 0.35 s apart both counted
+  - Undo is a button below the board and can be pressed several times in a row
+  - Reset asks for confirmation in a dialog; the timer seemed to pause while it was open (~1 s)
+  - after ~7 s without a move a "Want some inspiration? Use a hint" banner appears
+  - the winning merge is covered by the end animation (the last tile grows in the middle)
 
 ## Win signals
 - Queens: crowns turn gold; Reset / Undo / Hint grey out.
