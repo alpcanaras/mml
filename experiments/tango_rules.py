@@ -81,10 +81,14 @@ def study(count, minimal, rng):
     pieces = Counter()
     n_clues = []
     t_total = 0.0
+    t_search = []
     for _ in range(count):
         sol = random_solution(rng)
         grid, cons = make_puzzle(sol, rng, minimal)
         n_clues.append((sum(ch != "." for row in grid for ch in row), len(cons)))
+        t = time.perf_counter()
+        assert tango.solve(grid, cons, limit=1)[0] == sol      # plain trial and error
+        t_search.append((time.perf_counter() - t) * 1000)
         for tiers in (1, 2, 3):
             t = time.perf_counter()
             out, steps, how = tango_human.solve(grid, cons, tiers=tiers, fallback=False)
@@ -108,6 +112,9 @@ def study(count, minimal, rng):
     print(f"  + try it                : {solved[3]:4d}  ({100 * solved[3] / count:.0f}%)")
     print(f"  still needed guessing   : {solved['search']:4d}  ({100 * solved['search'] / count:.0f}%)")
     print(f"  avg time with all tiers : {1000 * t_total / count:.1f} ms")
+    ts = sorted(t_search)
+    print(f"  trial and error         : avg {sum(ts) / count:.2f} ms, median {ts[count // 2]:.2f} ms, "
+          f"slowest {ts[-1]:.1f} ms")
     total = sum(pieces.values())
     print("  share of pieces placed (boards solved without guessing):")
     for rule, k in pieces.most_common():
