@@ -42,6 +42,33 @@ From a screen recording; every move rebuilt with `video/sumbreak_moves.py`.
   connected halves with equal sums, then halve again. Two equal neighbours are only a real pair if
   they sit in the same group.
 
+### Sumbreak, the counting + halves + direction method (2026-12-12, `experiments/sumbreak_method.py`)
+Players pick one swipe at a time and never undo. Finish rates, 200 generated boards per kind
+(always solvable, built backwards from one tile); real boards played 20 times each:
+
+| Player | 3x3 | 4x4 | 4x4, holes + two x2 | real 01 | real 02 | real 03 |
+|---|---|---|---|---|---|---|
+| local rules (island, chain, edge, small) | 56% | 26% | 19% | 30% | 0% | 0% |
+| + count | 66% | 26% | 35% | 40% | 0% | 10% |
+| + count + halves, 1 level | 74% | 36% | 42% | 100% | 0% | 45% |
+| + count + halves, 2 levels | 88% | 44% | 53% | 100% | 0% | 60% |
+| + count + halves, all levels, no landing | 94% | 74% | 74% | 100% | 0% | 100% |
+| + count + halves, all levels + landing | **100%** | **100%** | **100%** | 100% | 100% | 100% |
+
+- Count: the final tile is the smallest power of 2 above the total that the x2s can reach; the gap is
+  a sum of one power of 2 per x2 (59 -> 64: 5 = 4 + 1; 112 with two x2 -> 128: 16 = 8 + 8, not 16 then 128).
+  A x2 only doubles a value from that sum. First version (lowest 1-bit of the total, one x2 at a time)
+  missed the 8 + 8 case and failed 7% of two-x2 boards.
+- A x2 that doubles v acts exactly like a tile worth v (v + v = 2v), so halves work unchanged once the
+  count has fixed v; only two wildcards may never merge with each other.
+- Halves with landing cells is a complete method: a full halving whose last tiles touch at every level can
+  always be played out (finish one half, then the other, merge). No board needed Undo.
+- Landing (direction) matters: without it, 74% on 4x4, and 0% on the real 2026-12-11 board, which has one
+  plan and one working direction per pair.
+- The count never blocked a needed move on these boards (with or without it: 100%).
+- Cost: 3-15 ms per board in Python, the same range as the search solver.
+- Not covered: +N / -N / divide wildcards (not seen on a real board yet), boards larger than 4x4.
+
 ### Zip, human-style (`solvers/zip_human.py`, `explain_zip.py`, 2026-12-11)
 The line is seen as links between cells. Tier 1 rules: cell full, corner rule (a cell with only as
 many open sides as links it needs uses them all), no loop, number order, pocket rule (a group of
