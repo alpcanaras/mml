@@ -38,6 +38,10 @@
   - dragging back along the line erases it cell by cell; that is how the player backtracks
   - the line turns blue when solved, then a results screen follows
   - after the daily game a "bonus" Zip may be offered (some numbers hidden); not part of the daily, ignored
+- Wend:
+  - the app shows how many words there are and how long each one is (read from the screen and used by the solver)
+  - each correct word is confirmed as soon as it is traced, so a wrong word shows up at once;
+    plan: if a traced word is not confirmed, switch to the next-best way of covering the board
 
 ## Win signals
 - Queens: crowns turn gold; Reset / Undo / Hint grey out.
