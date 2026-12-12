@@ -127,6 +127,14 @@ def read_patches(rgb):
             inner = (X + int(0.15 * bw), Y + int(0.15 * bh), max(1, int(0.7 * bw)), max(1, int(0.7 * bh)))
             ih = _hsv(crop(rgb, inner))
             white = (ih[:, :, 1] < 50) & (ih[:, :, 2] > 225)
+            # keep only white blobs that don't touch the crop's edge: the background showing
+            # through the 'any' icon's notched corners is white too, and widening the crop
+            # to include it pulls the dashed outline in (read as an extra '1')
+            k, lab, st, _ = cv2.connectedComponentsWithStats(white.astype(np.uint8))
+            ch, cw = white.shape
+            keep = [i for i in range(1, k) if st[i, 0] > 0 and st[i, 1] > 0
+                    and st[i, 0] + st[i, 2] < cw and st[i, 1] + st[i, 3] < ch]
+            white = np.isin(lab, keep)
             if white.mean() > 0.03:
                 wy, wx = np.nonzero(white)
                 rects.append((inner[0] + wx.min() - 4, inner[1] + wy.min() - 4,

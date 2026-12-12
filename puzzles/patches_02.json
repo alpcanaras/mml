@@ -1,0 +1,125 @@
+{
+  "game": "patches",
+  "source": "samples/patches_02.png",
+  "rows": 8,
+  "cols": 8,
+  "clues": [
+    {
+      "cell": [
+        1,
+        4
+      ],
+      "shape": "square",
+      "size": null
+    },
+    {
+      "cell": [
+        2,
+        3
+      ],
+      "shape": "square",
+      "size": null
+    },
+    {
+      "cell": [
+        3,
+        2
+      ],
+      "shape": "any",
+      "size": 12
+    },
+    {
+      "cell": [
+        3,
+        6
+      ],
+      "shape": "any",
+      "size": 12
+    },
+    {
+      "cell": [
+        4,
+        1
+      ],
+      "shape": "tall",
+      "size": null
+    },
+    {
+      "cell": [
+        4,
+        5
+      ],
+      "shape": "tall",
+      "size": 6
+    },
+    {
+      "cell": [
+        5,
+        4
+      ],
+      "shape": "any",
+      "size": 6
+    },
+    {
+      "cell": [
+        6,
+        3
+      ],
+      "shape": "any",
+      "size": 12
+    }
+  ],
+  "human_seconds": null,
+  "note": "daily Patches 2026-12-12 (difficulty HARD)",
+  "expected": [
+    [
+      0,
+      3,
+      1,
+      4
+    ],
+    [
+      2,
+      3,
+      3,
+      4
+    ],
+    [
+      0,
+      0,
+      3,
+      2
+    ],
+    [
+      0,
+      6,
+      5,
+      7
+    ],
+    [
+      4,
+      0,
+      7,
+      1
+    ],
+    [
+      0,
+      5,
+      5,
+      5
+    ],
+    [
+      4,
+      2,
+      5,
+      4
+    ],
+    [
+      6,
+      2,
+      7,
+      7
+    ]
+  ],
+  "expected_from": "solver (unique solution)"
+}

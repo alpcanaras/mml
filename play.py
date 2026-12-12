@@ -111,7 +111,12 @@ def main(path):
     if game in ("crossclimb", "pinpoint", None):
         print(f"{Path(path).name}: {game or 'unknown game'} - not playable yet")
         return
-    moves, info = plan(game, rgb)
+    try:
+        moves, info = plan(game, rgb)
+    except (IndexError, TypeError):
+        # every daily board has exactly one answer, so "no answer" means the board was misread
+        print(f"{Path(path).name}: {game} - no solution found, the board was probably misread")
+        return
     t3 = time.perf_counter()
     taps = sum(m[2] for m in moves if m[0] == "tap")
     drags = sum(1 for m in moves if m[0] == "drag")

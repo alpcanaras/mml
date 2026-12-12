@@ -1,0 +1,9 @@
+{
+  "game": "wend",
+  "source": "samples/wend_02.png",
+  "grid": ["#LIROG#", "AL#N#HC", "#NGAMI#", "RAUTPAN", "OM###EZ", "#ANDRE#", "##LLI##"],
+  "lengths": [7, 8, 9, 10],
+  "expected_words": ["CHIMPANZEE", "GORILLA", "MANDRILL", "ORANGUTAN"],
+  "human_seconds": 14,
+  "note": "daily Wend 2026-12-12; answer from samples/wend_02_solved_by_human.png"
+}

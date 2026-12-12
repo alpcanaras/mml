@@ -1,0 +1,7 @@
+{
+  "game": "sumbreak",
+  "source": "samples/sumbreak_03.png",
+  "grid": [[2, 1, 16, null], [1, "x2", 8, 16], [1, 1, "x2", 8], [null, 1, 2, 2]],
+  "human_seconds": null,
+  "note": "daily Sumbreak 2026-12-12: two empty cells and two x2 wildcards"
+}

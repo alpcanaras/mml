@@ -1,0 +1,23 @@
+{
+  "game": "minisudoku",
+  "source": "samples/minisudoku_02.png",
+  "grid": [
+    "..21..",
+    "43....",
+    "5.....",
+    ".....2",
+    "....13",
+    "..35.."
+  ],
+  "human_seconds": null,
+  "note": "daily Mini Sudoku #488 Shorelines (Hard), 2026-12-12",
+  "expected_partial": [
+    "652134",
+    "431265",
+    "526341",
+    "314652",
+    "265413",
+    "143526"
+  ],
+  "expected_from": "solver (unique solution)"
+}
