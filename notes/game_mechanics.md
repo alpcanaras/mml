@@ -57,6 +57,20 @@
   last 10 s while trying values in the final cells. The puzzle has a name next to its number
   ("#489 Even+ Odd+ (Hard)"); no extra rule was visible.
 
+## Crossclimb and Pinpoint, from the 2026-12-13 recording (parked games; data in `puzzles/parked/`)
+- Crossclimb #957, 0:31 (no mistakes, top 5%, average 1:29). Ladder POWER-LOWER-LOSER-LASER-LAGER-WAGER-WATER.
+  - The 5 middle rows can be filled in any order: tap a row, its clue shows above the keyboard.
+  - Rows are reordered by dragging the handles at their sides.
+  - Once the middle 5 are right and in ladder order, a "Middle rows complete!" banner appears and the top and
+    bottom rows unlock with one shared clue (a two-word phrase; "the first word may be at the bottom").
+  - LASER appeared complete in a single frame 0.55 s after the board loaded, clock still 0:00; an earlier
+    sample started with all rows empty. Open: how it got there.
+  - The player skipped the golf clue (LOWER) at 6 s and came back to it at 21 s; it was the last middle word.
+    Top + bottom took ~4 s once unlocked.
+- Pinpoint #957: clues Furniture, Eight, Advice, Music, Cake (it's very easy to do); answer "words that follow
+  'piece of'". Each wrong guess reveals the next clue (counter "1 of 5"); wrong guesses stay on screen struck
+  through. Solved with all 5 clues (average 3). Scored by clues used, not by time.
+
 ## Win signals
 - Queens: crowns turn gold; Reset / Undo / Hint grey out.
 - Tango: pieces glow; Reset greys out.

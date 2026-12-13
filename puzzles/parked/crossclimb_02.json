@@ -1,0 +1,40 @@
+{
+  "game": "crossclimb",
+  "number": 957,
+  "date": "2026-12-13",
+  "source": "screen recording; samples/crossclimb_02_video_frame_*.png",
+  "rows_as_shown": [
+    {
+      "clue": "Beam of focused light",
+      "answer": "LASER"
+    },
+    {
+      "clue": "Harsher word for \"runner-up\"",
+      "answer": "LOSER"
+    },
+    {
+      "clue": "Type of beer that's not an ale",
+      "answer": "LAGER"
+    },
+    {
+      "clue": "Better, as a golf score",
+      "answer": "LOWER"
+    },
+    {
+      "clue": "Bet (whether a noun or a verb)",
+      "answer": "WAGER"
+    }
+  ],
+  "top_bottom_clue": "The top + bottom rows = A two-word phrase for a type of naturally sourced energy that includes hydroelectricity. Keep in mind: The first word may be at the bottom.",
+  "ladder": [
+    "POWER",
+    "LOWER",
+    "LOSER",
+    "LASER",
+    "LAGER",
+    "WAGER",
+    "WATER"
+  ],
+  "human_seconds": 31,
+  "note": "solved by the player in 0:31, no mistakes, top 5%, today's average 1:29"
+}

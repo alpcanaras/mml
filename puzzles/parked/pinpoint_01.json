@@ -1,0 +1,22 @@
+{
+  "game": "pinpoint",
+  "number": 957,
+  "date": "2026-12-13",
+  "source": "screen recording; samples/pinpoint_01_video_frame_end.png",
+  "clues": [
+    "Furniture",
+    "Eight",
+    "Advice",
+    "Music",
+    "Cake (it's very easy to do)"
+  ],
+  "answer": "Words that follow \"piece of\"",
+  "human_wrong_guesses": [
+    "ikea shop wood walnut",
+    "hole",
+    "give",
+    "note"
+  ],
+  "human_clues_used": 5,
+  "today_average_clues": 3
+}
