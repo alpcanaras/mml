@@ -233,5 +233,13 @@ def read_sumbreak(rgb):
     return {"game": "sumbreak", "grid": grid}, {"centers": centers}
 
 
-READERS = {"tango": read_tango, "minisudoku": read_minisudoku, "zip": read_zip,
+# ---------------------------------------------------------------- Queens
+def read_queens(rgb):
+    """Queens has its own reader (queens/board_reader.py); this wraps it in the common format."""
+    from queens.board_reader import read_board
+    board, _ = read_board(rgb)
+    return {"game": "queens", "regions": board.regions}, {"board": board}
+
+
+READERS = {"queens": read_queens, "tango": read_tango, "minisudoku": read_minisudoku, "zip": read_zip,
            "patches": read_patches, "wend": read_wend, "sumbreak": read_sumbreak}

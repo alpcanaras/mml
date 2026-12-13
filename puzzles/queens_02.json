@@ -1,0 +1,10 @@
+{"game": "queens", "source": "samples/queens_02.png", "regions": [
+  [0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [1, 1, 1, 1, 1, 2, 2, 2, 0],
+  [1, 3, 3, 4, 4, 4, 4, 2, 0],
+  [1, 3, 5, 5, 5, 5, 4, 4, 0],
+  [1, 3, 5, 5, 0, 0, 0, 0, 0],
+  [1, 6, 5, 5, 0, 0, 0, 0, 0],
+  [1, 6, 5, 5, 5, 5, 7, 7, 0],
+  [1, 6, 6, 6, 6, 7, 7, 8, 0],
+  [1, 1, 1, 1, 1, 8, 8, 8, 0]], "human_seconds": null, "note": "daily Queens 2026-12-12; regions checked by eye against the screenshot", "expected": [8, 6, 4, 1, 3, 0, 7, 2, 5], "expected_from": "solver (unique solution); expected[row] = column of that row's queen"}

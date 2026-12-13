@@ -131,7 +131,7 @@ Wend needs the word list: `scripts/fetch_wordlist.sh` (not stored in the repo).
 
 `play.py <screenshot>`: detects the game from its title, reads the board, solves it and writes the
 moves (taps / drags in iPhone points) to `out/<name>_plan.json` plus a picture `out/<name>_plan.png`.
-`check_readers.py` compares every reader with the hand-typed puzzles: all 6 pass, Queens has its own reader.
+`check_readers.py` compares every reader with the hand-typed puzzles (Queens included since 2026-12-13, through a wrapper around its own reader).
 
 - Text (digits, letters) is read with Apple's Vision framework via `bin/ocr` (build: `scripts/build_ocr.sh`).
   Scattered single characters are read badly, so each cell's ink is cropped tight and set side by

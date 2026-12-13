@@ -6,6 +6,7 @@ import json
 import time
 from pathlib import Path
 
+from queens.solver import solve as solve_queens
 from solvers import minisudoku, patches, sumbreak, tango, wend, zip_human, zip_path
 
 PUZZLES = Path(__file__).parent / "puzzles"
@@ -15,6 +16,12 @@ def timed(fn, *args, **kw):
     t = time.perf_counter()
     out = fn(*args, **kw)
     return out, (time.perf_counter() - t) * 1000
+
+
+def check_queens(p):
+    sols, ms = timed(solve_queens, p["regions"])
+    ok = len(sols) == 1 and sols[0] == p["expected"]
+    return ok, ms, f"{len(sols)} solution(s); {len(p['regions'])} queens, {2 * len(p['regions'])} taps", sols[:1]
 
 
 def check_tango(p):
@@ -63,7 +70,7 @@ def check_wend(p):
     return ok, ms, f"{len(sols)} cover(s) found, best = {' '.join(best)} (word list load {load_ms:.0f} ms)", [best]
 
 
-CHECKS = {"tango": check_tango, "minisudoku": check_minisudoku, "zip": check_zip,
+CHECKS = {"queens": check_queens, "tango": check_tango, "minisudoku": check_minisudoku, "zip": check_zip,
           "patches": check_patches, "sumbreak": check_sumbreak, "wend": check_wend}
 
 if __name__ == "__main__":
