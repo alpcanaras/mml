@@ -1,0 +1,53 @@
+{
+  "game": "tango",
+  "source": "samples/tango_03.png",
+  "grid": [
+    "SS....",
+    "SM....",
+    "......",
+    "......",
+    "......",
+    ".....M"
+  ],
+  "constraints": [
+    [
+      2,
+      2,
+      3,
+      2,
+      "="
+    ],
+    [
+      2,
+      3,
+      2,
+      4,
+      "x"
+    ],
+    [
+      3,
+      4,
+      4,
+      4,
+      "="
+    ],
+    [
+      4,
+      2,
+      4,
+      3,
+      "x"
+    ]
+  ],
+  "human_seconds": null,
+  "note": "daily Tango 2026-12-13 (difficulty HARD)",
+  "expected": [
+    "SSMMSM",
+    "SMMSMS",
+    "MSSMSM",
+    "MMSSMS",
+    "SMMSMS",
+    "MSSMSM"
+  ],
+  "expected_from": "solver (unique solution)"
+}
