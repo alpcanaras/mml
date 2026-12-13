@@ -63,8 +63,13 @@
   - Rows are reordered by dragging the handles at their sides.
   - Once the middle 5 are right and in ladder order, a "Middle rows complete!" banner appears and the top and
     bottom rows unlock with one shared clue (a two-word phrase; "the first word may be at the bottom").
-  - LASER appeared complete in a single frame 0.55 s after the board loaded, clock still 0:00; an earlier
-    sample started with all rows empty. Open: how it got there.
+  - Reveal row and Hint cost no time (the player's experience), so the player presses both at once at the start.
+    LASER came from Reveal row: the whole word appears in one frame, 0.5 s after the board loads.
+  - Hint fills in one letter of the selected row (here the first: L of LOSER, L of LOWER, P of POWER).
+  - Both buttons then recharge, shown as a grey bar filling the button: Reveal row ~30 s (pressed at 3 s,
+    ready again at 33 s), Hint ~9 s (pressed at 3.5 s, 21 s and 31.5 s; ready again ~9 s after each).
+  - For a solver: one free word at the start shrinks its neighbours a lot (8 common words are one letter away
+    from LASER, LAGER and LOSER among them), and a free letter every ~9 s narrows a row further.
   - The player skipped the golf clue (LOWER) at 6 s and came back to it at 21 s; it was the last middle word.
     Top + bottom took ~4 s once unlocked.
 - Pinpoint #957: clues Furniture, Eight, Advice, Music, Cake (it's very easy to do); answer "words that follow
