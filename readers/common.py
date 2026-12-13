@@ -39,6 +39,23 @@ def find_board(rgb):
     return x + t, y + t, w - 2 * t, h - 2 * t
 
 
+def inside_frame(rgb, box, dark=120, limit=0.03):
+    """Step past a thick dark frame line on every side, so cells line up with the real grid
+    (on a 7x7 Wend board an 8 px frame shifts the last grid line by 8 px)."""
+    x, y, w, h = box
+    g = cv2.cvtColor(rgb[y:y + h, x:x + w], cv2.COLOR_RGB2GRAY)
+    col, row = np.median(g, axis=0), np.median(g, axis=1)
+
+    def skip(p):
+        i = 0
+        while i < limit * len(p) and p[i] < dark:
+            i += 1
+        return i
+
+    l, r, t, b = skip(col), skip(col[::-1]), skip(row), skip(row[::-1])
+    return x + l, y + t, w - l - r, h - t - b
+
+
 def grid_size(rgb, box, lo=4, hi=12, need=0.3):
     """Largest N whose N-1 inner grid lines all show up as edges (rows and columns)."""
     x, y, w, h = box

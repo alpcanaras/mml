@@ -1,0 +1,23 @@
+{
+  "game": "minisudoku",
+  "source": "samples/minisudoku_03_video_frame.png",
+  "grid": [
+    ".4...1",
+    "6.2...",
+    ".2....",
+    "....3.",
+    "...5.3",
+    "4...1."
+  ],
+  "human_seconds": 94,
+  "note": "daily Mini Sudoku #489 'Even+ Odd+' (Hard) 2026-12-13; first frame of a screen recording (884x1920), the grey 1 at row 2 col 2 was already typed by the player and is not a given",
+  "expected_partial": [
+    "543621",
+    "612354",
+    "324165",
+    "156432",
+    "261543",
+    "435216"
+  ],
+  "expected_from": "solver (unique solution), same as the human's final board"
+}

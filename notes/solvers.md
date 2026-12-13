@@ -69,6 +69,19 @@ Players pick one swipe at a time and never undo. Finish rates, 200 generated boa
 - Cost: 3-15 ms per board in Python, the same range as the search solver.
 - Not covered: +N / -N / divide wildcards (not seen on a real board yet), boards larger than 4x4.
 
+### Sumbreak, real board #26 (2026-12-13, `puzzles/sumbreak_04.json`)
+Board: 1 1 1 1 / 2 x2 64 2 / 4 4 x2 2 / 2 2 1 1. Numbers add up to 88, two x2: count gives 128 with the
+gap 40 = 32 + 8, so one x2 doubles an 8 and the other a 32. Halves: 128 = the 64 tile + the rest
+(24 + 40 = 64); 64 = 32 x2; 32 = 16 (left seven tiles) + 16 (right six tiles, which add up to 8, x2).
+
+- Solved by the player in 0:11 with no mistakes and no hints, in exactly that plan: left block to 16, right
+  block to 8, x2 on the 8, 16 + 16, x2 on the 32, 64 + 64. All 15 swipes were winning moves.
+- Trap density: at the first swipe only 4 of the 30 legal swipes keep the board winnable; at every
+  later step all but 1 to 4 of them lose. 20,000 games of random legal swipes: none finished.
+- Players without Undo, 40 games each: local rules, + count, + halves 1 or 2 levels: 0%;
+  halves at all levels (with or without landing, with or without count): 100%, 5-9 ms per game.
+- The search solver needs 145 ms here (27 ms on the 2026-12-11 board), the slowest board so far.
+
 ### Zip, human-style (`solvers/zip_human.py`, `explain_zip.py`, 2026-12-11)
 The line is seen as links between cells. Tier 1 rules: cell full, corner rule (a cell with only as
 many open sides as links it needs uses them all), no loop, number order, pocket rule (a group of
@@ -127,7 +140,10 @@ moves (taps / drags in iPhone points) to `out/<name>_plan.json` plus a picture `
   Patches shapes (aspect + how full the box is), Wend walls (grey cells), Zip dots and walls.
 - Timing on the M2: game detection ~260 ms (one recognition call), board reading 5 ms (Tango) to ~300 ms
   (games that need text). Next speed step: recognise digits/letters by template instead of Vision.
-- Tested on ONE screenshot per game so far; the recordings are the real test set.
+- 2026-12-13: 19 boards, all pass (8 game days of screenshots plus one frame cut from a screen recording,
+  884x1920, which the Mini Sudoku reader handled unchanged and where it skipped a digit the player had
+  already typed). Two fixes that day: Wend boards with a thick frame (the last grid line was 8 px off,
+  so the grid size was not found) and Wend word-length rows (grouped by gaps, not by rounding).
 
 ## Existing open-source solvers (checked 2026-12-10)
 

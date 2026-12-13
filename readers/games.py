@@ -3,7 +3,7 @@ Each reader also returns the board geometry, so moves can be turned into screen 
 import cv2
 import numpy as np
 
-from .common import cell_rect, crop, find_board, grid_size, ocr_slots
+from .common import cell_rect, crop, find_board, grid_size, inside_frame, ocr_slots
 
 
 def _hsv(rgb):
@@ -149,7 +149,7 @@ def read_patches(rgb):
 
 # ---------------------------------------------------------------- Wend
 def read_wend(rgb):
-    box = find_board(rgb)
+    box = inside_frame(rgb, find_board(rgb))
     n = grid_size(rgb, box, lo=4, hi=9, need=0.2)
     walls, rects, cells = set(), [], []
     for r in range(n):
@@ -173,11 +173,14 @@ def read_wend(rgb):
     k, labels, stats, cents = cv2.connectedComponentsWithStats(m)
     slot = 0.035 * w
     boxes = [s for s in stats[1:] if slot < s[2] < 3 * slot and slot < s[3] < 3 * slot and 0.7 < s[2] / s[3] < 1.4]
-    rows = {}
-    for bx, by, bw, bh, _ in boxes:
-        key = round((by + bh / 2) / (bh * 0.8))
-        rows.setdefault(key, []).append(bx)
-    lengths = [len(v) for _, v in sorted(rows.items())]
+    # group slots into rows: a new row starts where the next slot's centre is half a slot lower
+    lengths, last = [], None
+    for bx, by, bw, bh, _ in sorted(boxes, key=lambda s: s[1] + s[3] / 2):
+        cy = by + bh / 2
+        if last is None or cy - last > bh / 2:
+            lengths.append(0)
+        lengths[-1] += 1
+        last = cy
     return {"game": "wend", "grid": grid, "lengths": lengths}, {"box": box, "n": n}
 
 

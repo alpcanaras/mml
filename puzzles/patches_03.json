@@ -1,0 +1,237 @@
+{
+  "game": "patches",
+  "source": "samples/patches_03.png",
+  "rows": 8,
+  "cols": 8,
+  "clues": [
+    {
+      "cell": [
+        0,
+        3
+      ],
+      "shape": "any",
+      "size": 4
+    },
+    {
+      "cell": [
+        0,
+        4
+      ],
+      "shape": "wide",
+      "size": null
+    },
+    {
+      "cell": [
+        1,
+        2
+      ],
+      "shape": "wide",
+      "size": 3
+    },
+    {
+      "cell": [
+        1,
+        5
+      ],
+      "shape": "any",
+      "size": 6
+    },
+    {
+      "cell": [
+        2,
+        1
+      ],
+      "shape": "wide",
+      "size": 6
+    },
+    {
+      "cell": [
+        2,
+        6
+      ],
+      "shape": "square",
+      "size": null
+    },
+    {
+      "cell": [
+        3,
+        0
+      ],
+      "shape": "any",
+      "size": null
+    },
+    {
+      "cell": [
+        3,
+        7
+      ],
+      "shape": "any",
+      "size": null
+    },
+    {
+      "cell": [
+        4,
+        0
+      ],
+      "shape": "any",
+      "size": 2
+    },
+    {
+      "cell": [
+        4,
+        7
+      ],
+      "shape": "any",
+      "size": 2
+    },
+    {
+      "cell": [
+        5,
+        1
+      ],
+      "shape": "wide",
+      "size": null
+    },
+    {
+      "cell": [
+        5,
+        6
+      ],
+      "shape": "square",
+      "size": null
+    },
+    {
+      "cell": [
+        6,
+        2
+      ],
+      "shape": "any",
+      "size": 5
+    },
+    {
+      "cell": [
+        6,
+        5
+      ],
+      "shape": "tall",
+      "size": null
+    },
+    {
+      "cell": [
+        7,
+        3
+      ],
+      "shape": "wide",
+      "size": 4
+    },
+    {
+      "cell": [
+        7,
+        4
+      ],
+      "shape": "any",
+      "size": null
+    }
+  ],
+  "human_seconds": 18,
+  "note": "daily Patches #271 2026-12-13 (difficulty HARD); matches samples/patches_03_solved_by_human.png",
+  "expected": [
+    [
+      0,
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      4,
+      0,
+      7
+    ],
+    [
+      1,
+      1,
+      1,
+      3
+    ],
+    [
+      1,
+      4,
+      3,
+      5
+    ],
+    [
+      2,
+      1,
+      3,
+      3
+    ],
+    [
+      1,
+      6,
+      2,
+      7
+    ],
+    [
+      1,
+      0,
+      3,
+      0
+    ],
+    [
+      3,
+      6,
+      3,
+      7
+    ],
+    [
+      4,
+      0,
+      5,
+      0
+    ],
+    [
+      4,
+      6,
+      4,
+      7
+    ],
+    [
+      4,
+      1,
+      5,
+      4
+    ],
+    [
+      5,
+      6,
+      6,
+      7
+    ],
+    [
+      6,
+      0,
+      6,
+      4
+    ],
+    [
+      4,
+      5,
+      6,
+      5
+    ],
+    [
+      7,
+      0,
+      7,
+      3
+    ],
+    [
+      7,
+      4,
+      7,
+      7
+    ]
+  ],
+  "expected_from": "solver (unique solution), same as the human answer"
+}

@@ -1,0 +1,29 @@
+{
+  "game": "wend",
+  "source": "samples/wend_03.png",
+  "grid": [
+    "##ILOBA",
+    "##SENTT",
+    "LEMNOME",
+    "CAT#PMO",
+    "IXSRQEC",
+    "FOBOU##",
+    "ERPTA##"
+  ],
+  "lengths": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "expected_words": [
+    "COMPONENT",
+    "EQUATOR",
+    "METABOLISM",
+    "OBSTACLE",
+    "PREFIX"
+  ],
+  "human_seconds": 63,
+  "note": "daily Wend #188 2026-12-13; answer seen in the screen recording (solved by the player in 1:03)"
+}

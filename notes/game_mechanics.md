@@ -43,6 +43,20 @@
   - each correct word is confirmed as soon as it is traced, so a wrong word shows up at once;
     plan: if a traced word is not confirmed, switch to the next-best way of covering the board
 
+## Seen in the 2026-12-13 recordings
+- Human times that day: Sumbreak 11 s, Patches 18 s (top 1%), Zip 20 s (8x8 HARD), Wend 63 s,
+  Mini Sudoku 94 s (top 50%).
+- Sumbreak: about 2.3 s of looking before the first swipe, then 15 swipes in about 9 s (~0.6 s each).
+- Wend: the first word (PREFIX, the one with the X) came after ~20 s. QUOTA was traced next: a real
+  word on the board but not in the answer, and 5 letters long while the slots were 6-10, so the length
+  hint alone rules it out. It got no confirmation and was erased ~12 s later.
+- Patches: built from the edges inwards (bottom rows, right column, top row, left column, middle last);
+  one rectangle (the orange 6) was redrawn twice, about 4 s.
+- Mini Sudoku: notes (pencil marks) used throughout. A digit that repeats in a row, column or box is
+  hatched red at once, so a wrong digit is visible immediately; that happened 3 times, twice in the
+  last 10 s while trying values in the final cells. The puzzle has a name next to its number
+  ("#489 Even+ Odd+ (Hard)"); no extra rule was visible.
+
 ## Win signals
 - Queens: crowns turn gold; Reset / Undo / Hint grey out.
 - Tango: pieces glow; Reset greys out.

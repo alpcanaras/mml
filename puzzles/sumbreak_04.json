@@ -1,0 +1,7 @@
+{
+  "game": "sumbreak",
+  "source": "samples/sumbreak_04.png",
+  "grid": [[1, 1, 1, 1], [2, "x2", 64, 2], [4, 4, "x2", 2], [2, 2, 1, 1]],
+  "human_seconds": 11,
+  "note": "daily Sumbreak #26 2026-12-13: a 64 tile and two x2 wildcards; solved by the player in 0:11, no mistakes, no hints"
+}
