@@ -69,13 +69,27 @@ def read_minisudoku(rgb):
 def read_zip(rgb):
     box = find_board(rgb)
     n = grid_size(rgb, box, lo=4, hi=10)
-    dots = []
+    dots, rects = [], []
     for r in range(n):
         for c in range(n):
             g = cv2.cvtColor(crop(rgb, cell_rect(box, n, r, c, inset=0.3)), cv2.COLOR_RGB2GRAY)
             if (g < 60).mean() > 0.3:                 # black circle with a number
                 dots.append((r, c))
-    texts = ocr_slots(rgb, [cell_rect(box, n, r, c, inset=0.28) for r, c in dots], invert=True, mode="digits")
+                # Read inside the circle itself: the circle has a fixed size on screen, so on a
+                # small board (big cells) a crop sized by the cell would reach past its edge.
+                # The circle is the biggest dark blob whose box holds the cell centre; wall bars
+                # near the cell are separate blobs and are left out.
+                cx, cy, cw, ch = cell_rect(box, n, r, c, inset=0.05)
+                dark = (cv2.cvtColor(crop(rgb, (cx, cy, cw, ch)), cv2.COLOR_RGB2GRAY) < 60).astype(np.uint8)
+                k, _, stats, _ = cv2.connectedComponentsWithStats(dark)
+                best = max((s for s in stats[1:k] if s[0] <= cw / 2 <= s[0] + s[2] and s[1] <= ch / 2 <= s[1] + s[3]),
+                           key=lambda s: s[4])
+                bx, by, bw, bh = best[:4]
+                d = min(bw, bh)
+                mx, my = cx + bx + bw // 2, cy + by + bh // 2
+                half = int(0.34 * d)
+                rects.append((mx - half, my - half, 2 * half, 2 * half))
+    texts = ocr_slots(rgb, rects, invert=True, mode="digits")
     numbers = [[r, c, int(t)] for (r, c), t in zip(dots, texts) if t.isdigit()]
 
     # walls: a thick dark bar on an edge between two cells

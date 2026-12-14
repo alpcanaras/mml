@@ -1,0 +1,32 @@
+{
+  "game": "sumbreak",
+  "source": "samples/sumbreak_05.png",
+  "grid": [
+    [
+      1,
+      1,
+      2,
+      4
+    ],
+    [
+      1,
+      null,
+      4,
+      4
+    ],
+    [
+      1,
+      2,
+      null,
+      16
+    ],
+    [
+      2,
+      2,
+      8,
+      16
+    ]
+  ],
+  "human_seconds": 7,
+  "note": "daily Sumbreak 2026-12-14: two empty squares, no x2 wildcards, total 64; solved by the player in 0:07"
+}

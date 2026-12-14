@@ -76,6 +76,19 @@
   'piece of'". Each wrong guess reveals the next clue (counter "1 of 5"); wrong guesses stay on screen struck
   through. Solved with all 5 clues (average 3). Scored by clues used, not by time.
 
+## Seen on 2026-12-14 (screenshots and two recordings)
+- Human times: Sumbreak 7 s, Wend 7 s (top 1%), Zip 6 s (top 10%), Patches 9 s (top 25%),
+  Mini Sudoku 35 s (#490 "Inside Job": all givens in the middle 4x4, outer ring empty), Crossclimb 31 s (top 5%).
+- Bonus Zip: after the daily Zip a "Congrats! You've unlocked a bonus Zip puzzle" card offers one more
+  board, marked "Bonus Puzzle" next to the timer (here 7x7 with 14 walls, solved by the player in 0:14).
+  After it: "Keep playing to unlock more special edition puzzles". Data in `puzzles/zip_06.json`.
+- After sharing a result, LinkedIn shows a "Sending 2 messages. View messages" banner across the top of
+  the next game for a few seconds. It hides the game's title, so game detection falls back to reading
+  the whole screen (see notes/solvers.md).
+- Crossclimb #958: ladder FLOW-GLOW-GROW-CROW-CROP-DROP-DRIP (4 letters). GROW came from Reveal row at
+  the start again. Top + bottom clue: two verbs for how water leaves a faucet, one slow, one fast.
+  Data in `puzzles/parked/crossclimb_03.json`.
+
 ## Win signals
 - Queens: crowns turn gold; Reset / Undo / Hint grey out.
 - Tango: pieces glow; Reset greys out.

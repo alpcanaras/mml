@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OCR_BIN = ROOT / "bin" / "ocr"          # built from tools/ocr.swift (Apple Vision)
 
 GAMES = ["mini sudoku", "sumbreak", "crossclimb", "pinpoint", "patches", "queens", "tango", "wend", "zip"]
+# Lines from a game's own "How to play" box, for when the title is hidden.
+HOW_TO_PLAY = {"connect the dots": "zip", "fill every cell": "zip", "complete each shape": "patches"}
 
 
 def load(path):
@@ -180,5 +182,18 @@ def detect_game(rgb):
     title = " ".join(o["text"] for o in found if o["kind"] == "text").lower()
     for game in GAMES:
         if game in title:
+            return game.replace(" ", "")
+    # The title can be hidden, e.g. by LinkedIn's "Sending 2 messages" banner after sharing a
+    # result: then read the whole screen and look for a game's own instructions or name.
+    with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as f:
+        Image.fromarray(rgb).save(f.name)
+        found = run_ocr(f.name)
+    Path(f.name).unlink(missing_ok=True)
+    text = " ".join(o["text"] for o in found if o["kind"] == "text").lower()
+    for phrase, game in HOW_TO_PLAY.items():
+        if phrase in text:
+            return game
+    for game in GAMES:
+        if game in text:
             return game.replace(" ", "")
     return None

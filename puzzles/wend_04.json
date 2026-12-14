@@ -1,0 +1,25 @@
+{
+  "game": "wend",
+  "source": "samples/wend_04.png",
+  "grid": [
+    "A###B",
+    "XCLIM",
+    "LE#AT",
+    "UEHCE",
+    "C###D"
+  ],
+  "lengths": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "expected_words": [
+    "AXLE",
+    "CLIMB",
+    "CUE",
+    "DETACH"
+  ],
+  "human_seconds": 7,
+  "note": "daily Wend 2026-12-14; answer from samples/wend_04_solved_by_human.png (solved by the player in 0:07)"
+}

@@ -144,6 +144,14 @@ moves (taps / drags in iPhone points) to `out/<name>_plan.json` plus a picture `
   884x1920, which the Mini Sudoku reader handled unchanged and where it skipped a digit the player had
   already typed). Two fixes that day: Wend boards with a thick frame (the last grid line was 8 px off,
   so the grid size was not found) and Wend word-length rows (grouped by gaps, not by rounding).
+- 2026-12-14: 29 boards, all pass. Two fixes that day:
+  - Zip digits are now read inside the black circle itself. The circle has a fixed size on screen
+    (about 8% of the screen width), so on a 6x6 board a crop sized by the cell reached past the circle
+    and 10, 9, 7 and 3 were misread. The circle is the biggest dark blob holding the cell centre, so
+    wall bars next to it (the bonus board boxes two dots in) are left out.
+  - When the title is hidden (LinkedIn's banner after sharing), game detection reads the whole screen
+    and looks for a game's own "How to play" lines ("connect the dots" = Zip) or its name. Costs ~400 ms
+    more, only in that case.
 
 ## Existing open-source solvers (checked 2026-12-10)
 

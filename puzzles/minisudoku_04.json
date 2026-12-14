@@ -1,0 +1,23 @@
+{
+  "game": "minisudoku",
+  "source": "samples/minisudoku_04.png",
+  "grid": [
+    "......",
+    ".1234.",
+    ".2345.",
+    ".4562.",
+    ".5416.",
+    "......"
+  ],
+  "human_seconds": 35,
+  "note": "daily Mini Sudoku #490 'Inside Job' 2026-12-14; solved by the player in 0:35 (screen recording)",
+  "expected_partial": [
+    "436215",
+    "512346",
+    "623451",
+    "145623",
+    "354162",
+    "261534"
+  ],
+  "expected_from": "solver (unique solution)"
+}

@@ -1,0 +1,17 @@
+{
+  "game": "crossclimb",
+  "number": 958,
+  "date": "2026-12-14",
+  "source": "screen recording (588x1280), frames not saved",
+  "middle_rows": [
+    {"clue": "(revealed with Reveal row, clue not seen)", "answer": "GROW"},
+    {"clue": "___-in-the-dark (like some luminous paint)", "answer": "GLOW"},
+    {"clue": "Blackbird that's also a synonym for \"brag\"", "answer": "CROW"},
+    {"clue": "Image-editing option that trims the edges", "answer": "CROP"},
+    {"clue": "Let fall to the ground", "answer": "DROP"}
+  ],
+  "top_bottom_clue": "The top + bottom rows = Two verbs for how water might exit a faucet, one slow and one fast. Keep in mind: The first word may be at the bottom.",
+  "ladder": ["FLOW", "GLOW", "GROW", "CROW", "CROP", "DROP", "DRIP"],
+  "human_seconds": 31,
+  "note": "solved by the player in 0:31, top 5%, today's average about 1:13; GROW from Reveal row at the start, the G of GLOW from Hint"
+}
