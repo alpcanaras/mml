@@ -13,8 +13,10 @@
 | Pinpoint | type a guess on the keyboard | - | - |
 
 ## Open questions
-- Queens: how fast can a double tap be and still give a queen? Unknown; plan to spend
-  one daily game deliberately tuning tap timing.
+- Queens: how fast can a double tap be and still give a queen? Partly answered 2026-12-14: in a
+  60 fps recording the X appears on the first tap and the queen 6 frames (0.10 s) later on the
+  second, so 0.10 s works. The lower limit is still unknown; plan to spend one daily game
+  deliberately tuning tap timing.
 
 ## Answered
 - Mini Sudoku (2026-12-11): cell first, then the digit. A digit cannot be picked first and
@@ -88,6 +90,14 @@
 - Crossclimb #958: ladder FLOW-GLOW-GROW-CROW-CROP-DROP-DRIP (4 letters). GROW came from Reveal row at
   the start again. Top + bottom clue: two verbs for how water leaves a faucet, one slow, one fast.
   Data in `puzzles/parked/crossclimb_03.json`.
+- Tango #798: 12 s, no mistakes and no hints, top 1% (average 0:28).
+- Queens #958 (7x7): 5 s, no mistakes and no hints, top 1% (average 0:26).
+  - First ~1.5 s: a swipe down one column marks a line of X's in one move.
+  - Then the 7 queens, one about every 0.45 s, smallest regions first: green (2 cells), red, yellow,
+    blue, grey, and the two big regions (purple, orange) last.
+  - X's appear by themselves around each new queen (its row, column, region and neighbours): an
+    automatic-X setting is on, so the player never taps those.
+  - Each queen is two taps 0.10 s apart (see Open questions).
 
 ## Win signals
 - Queens: crowns turn gold; Reset / Undo / Hint grey out.

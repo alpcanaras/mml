@@ -1,0 +1,81 @@
+{
+  "game": "tango",
+  "source": "samples/tango_04.png",
+  "grid": [
+    "......",
+    ".MS...",
+    ".MM...",
+    "...MM.",
+    "...MM.",
+    "......"
+  ],
+  "constraints": [
+    [
+      1,
+      3,
+      1,
+      4,
+      "="
+    ],
+    [
+      1,
+      3,
+      2,
+      3,
+      "x"
+    ],
+    [
+      1,
+      4,
+      2,
+      4,
+      "x"
+    ],
+    [
+      2,
+      3,
+      2,
+      4,
+      "="
+    ],
+    [
+      3,
+      1,
+      3,
+      2,
+      "="
+    ],
+    [
+      3,
+      1,
+      4,
+      1,
+      "x"
+    ],
+    [
+      3,
+      2,
+      4,
+      2,
+      "="
+    ],
+    [
+      4,
+      1,
+      4,
+      2,
+      "x"
+    ]
+  ],
+  "human_seconds": 12,
+  "note": "daily Tango #798 2026-12-14; solved by the player in 0:12, no mistakes and no hints, top 1%, today's average 0:28 (screen recording)",
+  "expected": [
+    "MSMSSM",
+    "SMSMMS",
+    "SMMSSM",
+    "MSSMMS",
+    "SMSMMS",
+    "MSMSSM"
+  ],
+  "expected_from": "solver (unique solution)"
+}
