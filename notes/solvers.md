@@ -152,6 +152,8 @@ moves (taps / drags in iPhone points) to `out/<name>_plan.json` plus a picture `
   - When the title is hidden (LinkedIn's banner after sharing), game detection reads the whole screen
     and looks for a game's own "How to play" lines ("connect the dots" = Zip) or its name. Costs ~400 ms
     more, only in that case.
+- 2026-12-15: 38 boards, all pass with no code changes: a 3x3 Sumbreak, an 8x8 Queens, a Tango with a
+  single sign, a 6-wall Zip, and a Patches board with square and wide shapes without numbers.
 
 ## Existing open-source solvers (checked 2026-12-10)
 

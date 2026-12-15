@@ -1,0 +1,32 @@
+{
+  "game": "tango",
+  "source": "samples/tango_05.png",
+  "grid": [
+    "......",
+    "......",
+    ".MSSM.",
+    ".M..S.",
+    ".SSMS.",
+    "......"
+  ],
+  "constraints": [
+    [
+      1,
+      2,
+      1,
+      3,
+      "x"
+    ]
+  ],
+  "human_seconds": 17,
+  "note": "daily Tango #799 2026-12-15; solved by the player in 0:17, no mistakes and no hints, top 1%, today's average 0:47 (screen recording)",
+  "expected": [
+    "SSMMSM",
+    "MSSMMS",
+    "MMSSMS",
+    "SMMSSM",
+    "MSSMSM",
+    "SMMSMS"
+  ],
+  "expected_from": "solver (unique solution); rows 1-5 match the player's finished board in the recording"
+}

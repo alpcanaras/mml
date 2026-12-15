@@ -1,0 +1,25 @@
+{
+  "game": "wend",
+  "source": "samples/wend_05.png",
+  "grid": [
+    "B#E#H",
+    "LAZRC",
+    "TO#ET",
+    "CRMBA",
+    "H#E#M"
+  ],
+  "lengths": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "expected_words": [
+    "BLAZE",
+    "EMBER",
+    "MATCH",
+    "TORCH"
+  ],
+  "human_seconds": 11,
+  "note": "daily Wend 2026-12-15; answer from samples/wend_05_solved_by_human.png (solved by the player in 0:11)"
+}

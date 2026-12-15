@@ -99,6 +99,23 @@
     automatic-X setting is on, so the player never taps those.
   - Each queen is two taps 0.10 s apart (see Open questions).
 
+## Seen on 2026-12-15 (screenshots and one recording)
+- Human times: Wend 11 s, Patches 5 s, Zip 7 s, Crossclimb 50 s (top 25%, average 1:39),
+  Tango 17 s and Queens 9 s (both no mistakes and no hints). No finished screens for Sumbreak (3x3,
+  total 16) or Mini Sudoku (#491 "Square Up").
+- Crossclimb #959: ladder LEAN-BEAN-BEAR-SEAR-SEAM-SLAM-SLIM. The middle five were in order by 0:35;
+  the top and bottom took the last 15 s. Top + bottom clue: two words for someone who is thin.
+  Data in `puzzles/parked/crossclimb_04.json`.
+- Pinpoint #959: solved in 1 guess, "Shades of blue" from the first clue (Azure) alone. After a right
+  guess the game turns over the remaining clues one by one (Midnight, Ultramarine, Sapphire, ...).
+- Tango #799: 17 s, top 1% (average 0:47). Only one sign on the board (a single x).
+- Queens #959 (8x8): 9 s (average 0:40).
+  - First ~1 s: one swipe along row 3 marks five X's (the orange region lies wholly in that row).
+  - Then three small regions 0.5 s apart: grey, orange, red.
+  - Then a 3.5 s pause with no taps: the only long think of the game.
+  - Then the other five 0.5 s apart: blue, tan, purple, yellow, green.
+  - So over a third of the 9 s went on one pause to think; the solver needs under 1 ms.
+
 ## Win signals
 - Queens: crowns turn gold; Reset / Undo / Hint grey out.
 - Tango: pieces glow; Reset greys out.

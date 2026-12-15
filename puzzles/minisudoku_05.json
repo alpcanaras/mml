@@ -1,0 +1,22 @@
+{
+  "game": "minisudoku",
+  "source": "samples/minisudoku_05.png",
+  "grid": [
+    "4..2.5",
+    "......",
+    "3.16..",
+    "..25.3",
+    "......",
+    "5.6..4"
+  ],
+  "note": "daily Mini Sudoku #491 'Square Up' 2026-12-15; no finished screen sent",
+  "expected_partial": [
+    "413265",
+    "265431",
+    "351642",
+    "642513",
+    "124356",
+    "536124"
+  ],
+  "expected_from": "solver (unique solution)"
+}

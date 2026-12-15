@@ -1,0 +1,24 @@
+{
+  "game": "crossclimb",
+  "number": 959,
+  "date": "2026-12-15",
+  "source": "screen recording (588x1280), frames not saved",
+  "ladder": [
+    "LEAN",
+    "BEAN",
+    "BEAR",
+    "SEAR",
+    "SEAM",
+    "SLAM",
+    "SLIM"
+  ],
+  "clues_seen": [
+    "It's more than I can ___! (overwhelmed phrase)",
+    "Char to seal in the juices",
+    "Line on a garment",
+    "Shut, but certainly not gently",
+    "The top + bottom rows = Two words that can describe someone who is thin"
+  ],
+  "human_seconds": 50,
+  "note": "solved by the player in 0:50, top 25%, today's average 1:39"
+}

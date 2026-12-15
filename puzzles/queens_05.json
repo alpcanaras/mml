@@ -1,0 +1,99 @@
+{
+  "game": "queens",
+  "source": "samples/queens_05.png",
+  "regions": [
+    [
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    [
+      0,
+      1,
+      1,
+      3,
+      3,
+      3,
+      2,
+      2
+    ],
+    [
+      0,
+      1,
+      3,
+      3,
+      4,
+      3,
+      2,
+      2
+    ],
+    [
+      0,
+      0,
+      3,
+      4,
+      4,
+      5,
+      5,
+      2
+    ],
+    [
+      0,
+      0,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2
+    ],
+    [
+      6,
+      0,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2
+    ],
+    [
+      6,
+      0,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2
+    ],
+    [
+      6,
+      6,
+      3,
+      3,
+      3,
+      3,
+      7,
+      7
+    ]
+  ],
+  "human_seconds": 9,
+  "note": "daily Queens #959 2026-12-15; solved by the player in 0:09, no mistakes and no hints, today's average 0:40 (screen recording)",
+  "expected": [
+    5,
+    2,
+    4,
+    6,
+    1,
+    3,
+    0,
+    7
+  ],
+  "expected_from": "the player's finished board in the recording; expected[row] = column of that row's queen"
+}
