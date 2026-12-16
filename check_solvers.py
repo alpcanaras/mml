@@ -58,8 +58,10 @@ def check_patches(p):
 
 def check_sumbreak(p):
     moves, ms = timed(sumbreak.solve, p["grid"])
-    ok = moves is not None
-    return ok, ms, f"{len(moves) if moves else 'no'} moves (no human answer to compare)", [moves]
+    ok = moves is not None and sumbreak.replay(p["grid"], moves)   # legal swipes, one tile left
+    info = f"{len(moves)} swipes replay to one tile; pointer moves {sumbreak.travel(moves):.1f} cells between them" \
+        if ok else "no valid answer"
+    return ok, ms, info, [moves]
 
 
 def check_wend(p):

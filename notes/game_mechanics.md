@@ -17,6 +17,10 @@
   60 fps recording the X appears on the first tap and the queen 6 frames (0.10 s) later on the
   second, so 0.10 s works. The lower limit is still unknown; plan to spend one daily game
   deliberately tuning tap timing.
+- Sumbreak: does one continuous drag through several tiles do several merges (1 -> 1 -> 2 in one
+  stroke), or does each merge need its own swipe? On the real boards 3 to 10 of the 8-15 swipes start
+  exactly where the previous one ended, so if strokes can continue, those become one movement.
+  Also: how soon after one swipe is the next accepted (a merge animates for ~0.15-0.2 s)?
 
 ## Answered
 - Mini Sudoku (2026-12-11): cell first, then the digit. A digit cannot be picked first and

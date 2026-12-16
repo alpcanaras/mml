@@ -12,7 +12,7 @@ Own solvers live in `solvers/` (plus `queens/`). Check them all with
 | Mini Sudoku | `solvers/minisudoku.py` | most-constrained-cell-first search | 6x6, unique | 0.1 ms |
 | Zip | `solvers/zip_path.py` (+ `zip_human.py` rules first) | path search, connectivity + dead-end cuts | 7x7, unique | 7 ms |
 | Patches | `solvers/patches.py` | candidate rectangles + exact cover | 6x6, unique | 0.3 ms |
-| Sumbreak | `solvers/sumbreak.py` | move search with memory, connectivity cut | 3x3 / real 4x4 | 0.3 / 28 ms |
+| Sumbreak | `solvers/sumbreak.py` | pairing level by level (search kept for - and / wildcards) | 3x3 to 10x10 | 0.1 ms (real) |
 | Wend | `solvers/wend.py` | trie walk + exact cover, ranked by word frequency | 5x5 (2 covers, best one correct) | 9 ms |
 | Crossclimb | - | needs a language model for the clues | | |
 | Pinpoint | - | needs a language model | | |
@@ -81,6 +81,34 @@ gap 40 = 32 + 8, so one x2 doubles an 8 and the other a 32. Halves: 128 = the 64
 - Players without Undo, 40 games each: local rules, + count, + halves 1 or 2 levels: 0%;
   halves at all levels (with or without landing, with or without count): 100%, 5-9 ms per game.
 - The search solver needs 145 ms here (27 ms on the 2026-12-11 board), the slowest board so far.
+
+### Sumbreak, pairing solver (2026-12-16)
+The old search stalled on bigger boards. Generated boards (built backwards, so always solvable), over 5 s
+counted as a failure:
+
+| Board | search (old) | halving (tried) | pairing (now) |
+|---|---|---|---|
+| 5x5, no holes | 25/30 solved, up to 2.9 s | 30/30, up to 0.9 s | 30/30, under 1 ms |
+| 6x6, 2 holes | 14/30 | 10/30 | 30/30, up to 4 ms |
+| 6x6, 3 holes, two x2 | 10/30 | 16/30 | 30/30, up to 2 ms |
+| 8x8 / 10x10, holes and x2s | - | - | 20/20 and 10/10, up to 70 ms |
+
+- Pairing is the player's count-and-pair method made exact. The smallest number on the board can only
+  merge with an equal number or a wildcard, and tiles that do not touch now never will, so every
+  smallest tile must pair with a touching partner now; then the next smallest. Where each merged tile
+  lands is left open (a group keeps the cells its last tile could be on) and fixed at the end. Search
+  only branches on which tiles pair, not on swipe order or direction, which is why it scales.
+- Halving (cut the board into two connected halves of equal value, again and again) is complete too but
+  enumerates too many halves on 6x6; dropped.
+- Swipe order: a merge tree allows many orders. The swipes now come in the order that moves the pointer
+  least: finish the receiving group, then the moving group, whose last swipe ends exactly where the
+  joining swipe starts (or the nearest ready swipe, whichever is shorter). On the six real boards the
+  pointer travel between swipes went from 83 to 39 cell widths; 3 to 10 swipes per board now start
+  where the previous one ended.
+- The check now replays every swipe under the rules (legal, touching, one tile left) instead of only
+  checking that an answer exists. Real boards: 0.1 ms each (sumbreak_04 was 147 ms).
+- Open: does the game accept one continuous drag through several merges? If so, a chain of swipes that
+  start where the last ended could be a single stroke.
 
 ### Zip, human-style (`solvers/zip_human.py`, `explain_zip.py`, 2026-12-11)
 The line is seen as links between cells. Tier 1 rules: cell full, corner rule (a cell with only as
