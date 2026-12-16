@@ -17,6 +17,9 @@
   60 fps recording the X appears on the first tap and the queen 6 frames (0.10 s) later on the
   second, so 0.10 s works. The lower limit is still unknown; plan to spend one daily game
   deliberately tuning tap timing.
+  2026-12-16: 8 queens, X to crown 0.067-0.10 s apart; 0.067 s (4 frames) worked. One double tap
+  failed: the X appeared and vanished 0.08 s later with no crown; the retry 0.6 s later worked.
+  Cause unknown. A machine should look at the cell after each double tap and retry if needed.
 - Sumbreak: does one continuous drag through several tiles do several merges (1 -> 1 -> 2 in one
   stroke), or does each merge need its own swipe? On the real boards 3 to 10 of the 8-15 swipes start
   exactly where the previous one ended, so if strokes can continue, those become one movement.
@@ -123,7 +126,7 @@
   - Then the other five 0.5 s apart: blue, tan, purple, yellow, green.
   - So over a third of the 9 s went on one pause to think; the solver needs under 1 ms.
 
-## Seen on 2026-12-16 (one screenshot and one recording: Sumbreak, Wend, Patches)
+## Seen on 2026-12-16 (six screenshots and three recordings: all nine games)
 - Sumbreak #29 (3x3): 9 s, top 25% (average 0:23). First board with a x4 wildcard (a purple star).
   The x4 has to land on a 4: total without it is 20, and 20 + 3v = 32 only for v = 4.
   - 8 swipes, rebuilt from the recording with `video/sumbreak_moves.py`. Swipes start at 2.18, 2.90,
@@ -142,6 +145,14 @@
 - Pinpoint #960: 1 guess after the first clue (Dune). The guess typed was "sand movie theater desert"
   and it was accepted as "Things found in a desert". So a guess can hold several candidate words and
   one right word is enough. For a machine: put the likely categories in one guess.
+- Tango #800: 43 s with no hints but not "no mistakes" (average 1:03). Finished board = solver.
+- Queens #960 (8x8): 8 s, no mistakes, top 1% (average 0:50). Finished board = solver. Timeline:
+  - Board in at 0 s; first touch 2.0 s later (reading the board).
+  - Two quick drags of X's: up the rightmost column (6 cells in 0.15 s), then down the next one
+    (4 cells in 0.10 s).
+  - Then the 8 queens, 0.4-1.2 s apart: red, green, orange, blue, purple, grey, yellow, tan. The X's
+    around each queen come by themselves (automatic X's are on).
+  - Last crown 8.9 s after the board appeared. MML: 16 taps, no thinking time.
 
 ## Win signals
 - Queens: crowns turn gold; Reset / Undo / Hint grey out.
