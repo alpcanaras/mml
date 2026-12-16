@@ -1,0 +1,25 @@
+{
+  "game": "crossclimb",
+  "number": 960,
+  "date": "2026-12-16",
+  "source": "screenshot of the start (kept private) and a screen recording (588x1280), frames not saved",
+  "ladder": [
+    "SORE",
+    "PORE",
+    "PURE",
+    "CURE",
+    "CURL",
+    "HURL",
+    "HURT"
+  ],
+  "clues_seen": [
+    "Without any corruption or contamination",
+    "Throw with great force",
+    "Opening in the skin where sweat emerges",
+    "Treatment that a disease researcher seeks",
+    "Ringlet of hair",
+    "The top + bottom rows = Two words that mean \"feeling pain.\""
+  ],
+  "human_seconds": 32,
+  "note": "solved by the player in 0:32, top 5%, today's average 1:12"
+}

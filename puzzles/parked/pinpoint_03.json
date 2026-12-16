@@ -1,0 +1,18 @@
+{
+  "game": "pinpoint",
+  "number": 960,
+  "date": "2026-12-16",
+  "source": "screen recording (588x1280), frames not saved",
+  "clues": [
+    "Dune",
+    "Tumbleweed",
+    "Camel",
+    "Cactus",
+    "Oasis (or is it a mirage?)"
+  ],
+  "answer": "Things found in a desert",
+  "human_wrong_guesses": [],
+  "human_clues_used": 1,
+  "human_guess_text": "sand movie theater desert",
+  "note": "one guess holding several candidate words was accepted: the word 'desert' was enough"
+}

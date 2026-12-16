@@ -160,8 +160,16 @@ def ocr_slots(rgb, rects, invert=False, mode="any", height=64, gap=22):
                                             key=lambda o: o["box"][0])).replace(" ", "")
     tokens = [t for t in re.split("[KkКк]", line)] if split else list(line)
     if len(tokens) != len(present):
-        for i in present:
-            out[i] = "?"
+        # A separator was dropped or an extra one read (2026-12-16: the K between "3" and "10"
+        # on a 14-number Zip board went missing). Read the two halves again on their own;
+        # only a single rectangle that still does not fit is given up as '?'.
+        if len(present) == 1:
+            out[present[0]] = "?"
+            return out
+        half = len(present) // 2
+        for part in (present[:half], present[half:]):
+            for i, t in zip(part, ocr_slots(rgb, [rects[i] for i in part], invert, mode, height, gap)):
+                out[i] = t
         return out
     for i, t in zip(present, tokens):
         if mode in ("digits", "digit"):

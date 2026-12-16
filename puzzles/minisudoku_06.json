@@ -1,0 +1,23 @@
+{
+  "game": "minisudoku",
+  "source": "samples/minisudoku_06.png",
+  "grid": [
+    "..23..",
+    "64...1",
+    "....6.",
+    ".5....",
+    "3...14",
+    "..12.."
+  ],
+  "human_seconds": 73,
+  "note": "daily Mini Sudoku #492 'Slow Rise' 2026-12-16; solved by the player in 1:13 (today's average 1:32); the finished board in the screen recording matches the solver",
+  "expected_partial": [
+    "512346",
+    "643521",
+    "234165",
+    "156432",
+    "325614",
+    "461253"
+  ],
+  "expected_from": "solver (unique solution), same as the player's finished board"
+}

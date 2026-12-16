@@ -135,6 +135,13 @@
 - Wend #191: 43 s (average 1:04). COCOON, DONOR, LOGO, ROOFTOP; 5x5 with 3 blocked squares.
 - Patches #274: 7 s (average 0:18). First 7x7 board, 10 shapes, one of them 16 cells (4x4).
 - The Wend and Patches boards were read from recording frames (588x1280), not screenshots.
+- Zip (7x7, 14 numbers, no walls): screenshot only, no time. One answer; MML draws it in one drag.
+- Mini Sudoku #492 "Slow Rise": 1:13 (average 1:32). The player used Notes. Finished board = solver.
+- Crossclimb #960: 32 s, top 5% (average 1:12). Ladder SORE-PORE-PURE-CURE-CURL-HURL-HURT; top +
+  bottom clue: two words that mean "feeling pain". Data in `puzzles/parked/crossclimb_05.json`.
+- Pinpoint #960: 1 guess after the first clue (Dune). The guess typed was "sand movie theater desert"
+  and it was accepted as "Things found in a desert". So a guess can hold several candidate words and
+  one right word is enough. For a machine: put the likely categories in one guess.
 
 ## Win signals
 - Queens: crowns turn gold; Reset / Undo / Hint grey out.

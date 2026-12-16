@@ -182,8 +182,12 @@ moves (taps / drags in iPhone points) to `out/<name>_plan.json` plus a picture `
     more, only in that case.
 - 2026-12-15: 38 boards, all pass with no code changes: a 3x3 Sumbreak, an 8x8 Queens, a Tango with a
   single sign, a 6-wall Zip, and a Patches board with square and wide shapes without numbers.
-- 2026-12-16: 41 boards, all pass (Wend and the first 7x7 Patches read from 588x1280 recording
-  frames). Fixes that day, all from the first x4 wildcard:
+- 2026-12-16: 43 boards, all pass (Wend and the first 7x7 Patches read from 588x1280 recording
+  frames). Fixes that day:
+  - Zip, 14 numbers: the text reader dropped one separator (between "3" and "10"), so the count was
+    off by one and every number came back unread. When the count is off, `ocr_slots` now reads the
+    two halves again on their own (and halves again if needed). Costs ~0.6 s extra, only then.
+  Then three fixes from the first x4 wildcard:
   - The text reader returned the x4 as "х4" with the Cyrillic letter х, which looks the same. The
     tile was marked unreadable and the solver crashed. Look-alike signs (Cyrillic х/Х, Greek χ, ✕, *)
     now map to x, in one function `sumbreak_value` that the screen reader and the video tool share.
