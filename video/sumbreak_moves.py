@@ -16,7 +16,7 @@ import cv2
 import numpy as np
 
 from readers.common import detect_game, ocr_slots
-from readers.games import read_sumbreak
+from readers.games import read_sumbreak, sumbreak_value
 
 STEP = 3            # look at every 3rd frame (20 per second for a 60 fps recording)
 STABLE = 3          # samples a board must stay unchanged before it counts
@@ -48,8 +48,7 @@ def read_values(rgb, centers, sig, half):
         if s is None:
             out.append(None)
         else:
-            t = next(it)
-            out.append(int(t) if t.isdigit() else "?" + t)
+            out.append(sumbreak_value(next(it)))
     return out
 
 
@@ -130,7 +129,7 @@ def interpret(boards, rows, cols):
         cur, new = history[-1], b["board"]
         if new == cur:
             continue
-        if any(isinstance(v, str) for v in new):    # unreadable: mid-animation or end screen
+        if any(isinstance(v, str) and v.startswith("?") for v in new):   # unreadable: animation or end screen
             first_skip = first_skip or b["t"]
             continue
         path = swipes_between(cur, new, rows, cols)

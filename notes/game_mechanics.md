@@ -21,6 +21,9 @@
   stroke), or does each merge need its own swipe? On the real boards 3 to 10 of the 8-15 swipes start
   exactly where the previous one ended, so if strokes can continue, those become one movement.
   Also: how soon after one swipe is the next accepted (a merge animates for ~0.15-0.2 s)?
+  2026-12-16: a swipe that began 0.12 s after the previous merge's animation ended (0.32 s after
+  that swipe began) counted. Whether those two were one stroke can't be seen: screen recordings
+  don't show touches. Needs a deliberate try on the phone.
 
 ## Answered
 - Mini Sudoku (2026-12-11): cell first, then the digit. A digit cannot be picked first and
@@ -119,6 +122,19 @@
   - Then a 3.5 s pause with no taps: the only long think of the game.
   - Then the other five 0.5 s apart: blue, tan, purple, yellow, green.
   - So over a third of the 9 s went on one pause to think; the solver needs under 1 ms.
+
+## Seen on 2026-12-16 (one screenshot and one recording: Sumbreak, Wend, Patches)
+- Sumbreak #29 (3x3): 9 s, top 25% (average 0:23). First board with a x4 wildcard (a purple star).
+  The x4 has to land on a 4: total without it is 20, and 20 + 3v = 32 only for v = 4.
+  - 8 swipes, rebuilt from the recording with `video/sumbreak_moves.py`. Swipes start at 2.18, 2.90,
+    3.22, 5.67, 7.70, 8.28, 8.63 s; the last merge at 9.12 s.
+  - Two pauses to think, about 2 s each (3.4 -> 5.7 and 5.8 -> 7.7 s); the rest is motion.
+  - A merge animates 0.13-0.20 s. Quickest pair: (0,0)->(1,0) then (1,0)->(1,1), starts 0.32 s apart.
+  - The player's pointer path between swipes: 5.7 cell widths, 2 of 7 swipes start where the last
+    ended. MML's order: 2.2 cell widths, 6 of 7 chained.
+- Wend #191: 43 s (average 1:04). COCOON, DONOR, LOGO, ROOFTOP; 5x5 with 3 blocked squares.
+- Patches #274: 7 s (average 0:18). First 7x7 board, 10 shapes, one of them 16 cells (4x4).
+- The Wend and Patches boards were read from recording frames (588x1280), not screenshots.
 
 ## Win signals
 - Queens: crowns turn gold; Reset / Undo / Hint grey out.

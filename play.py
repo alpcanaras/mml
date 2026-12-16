@@ -117,6 +117,9 @@ def main(path):
         # every daily board has exactly one answer, so "no answer" means the board was misread
         print(f"{Path(path).name}: {game} - no solution found, the board was probably misread")
         return
+    except ValueError as e:
+        print(f"{Path(path).name}: {game} - board misread: {e}")
+        return
     t3 = time.perf_counter()
     taps = sum(m[2] for m in moves if m[0] == "tap")
     drags = sum(1 for m in moves if m[0] == "drag")

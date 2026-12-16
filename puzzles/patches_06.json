@@ -1,0 +1,153 @@
+{
+  "game": "patches",
+  "source": "samples/patches_06_video_frame.png",
+  "rows": 7,
+  "cols": 7,
+  "clues": [
+    {
+      "cell": [
+        1,
+        1
+      ],
+      "shape": "any",
+      "size": null
+    },
+    {
+      "cell": [
+        1,
+        2
+      ],
+      "shape": "square",
+      "size": null
+    },
+    {
+      "cell": [
+        2,
+        1
+      ],
+      "shape": "any",
+      "size": null
+    },
+    {
+      "cell": [
+        2,
+        2
+      ],
+      "shape": "any",
+      "size": null
+    },
+    {
+      "cell": [
+        3,
+        1
+      ],
+      "shape": "any",
+      "size": 16
+    },
+    {
+      "cell": [
+        3,
+        5
+      ],
+      "shape": "any",
+      "size": 8
+    },
+    {
+      "cell": [
+        4,
+        4
+      ],
+      "shape": "any",
+      "size": null
+    },
+    {
+      "cell": [
+        4,
+        5
+      ],
+      "shape": "any",
+      "size": null
+    },
+    {
+      "cell": [
+        5,
+        4
+      ],
+      "shape": "tall",
+      "size": null
+    },
+    {
+      "cell": [
+        5,
+        5
+      ],
+      "shape": "any",
+      "size": null
+    }
+  ],
+  "human_seconds": 7,
+  "note": "daily Patches #274, 2026-12-16: first 7x7 board, 10 shapes; frame of a screen recording (588x1280); solved by the player in 0:07 (today's average 0:18), finished board in samples/patches_06_video_frame_solved.png",
+  "expected": [
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      2,
+      1,
+      3
+    ],
+    [
+      2,
+      0,
+      2,
+      1
+    ],
+    [
+      2,
+      2,
+      2,
+      3
+    ],
+    [
+      3,
+      0,
+      6,
+      3
+    ],
+    [
+      0,
+      5,
+      3,
+      6
+    ],
+    [
+      0,
+      4,
+      4,
+      4
+    ],
+    [
+      4,
+      5,
+      4,
+      6
+    ],
+    [
+      5,
+      4,
+      6,
+      4
+    ],
+    [
+      5,
+      5,
+      6,
+      6
+    ]
+  ],
+  "expected_from": "the player's finished board"
+}

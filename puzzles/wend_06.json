@@ -1,0 +1,25 @@
+{
+  "game": "wend",
+  "source": "samples/wend_06_video_frame.png",
+  "grid": [
+    "OCPOT",
+    "COG#F",
+    "O#OLO",
+    "ON#DO",
+    "RONOR"
+  ],
+  "lengths": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "expected_words": [
+    "COCOON",
+    "DONOR",
+    "LOGO",
+    "ROOFTOP"
+  ],
+  "human_seconds": 43,
+  "note": "daily Wend #191, 2026-12-16; frame of a screen recording (588x1280); solved by the player in 0:43 (today's average 1:04), finished board in samples/wend_06_video_frame_solved.png"
+}

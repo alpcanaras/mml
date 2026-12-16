@@ -1,0 +1,23 @@
+{
+  "game": "sumbreak",
+  "source": "samples/sumbreak_07.png",
+  "grid": [
+    [
+      1,
+      "x4",
+      8
+    ],
+    [
+      1,
+      2,
+      4
+    ],
+    [
+      1,
+      1,
+      2
+    ]
+  ],
+  "human_seconds": 9,
+  "note": "daily Sumbreak #29, 2026-12-16: 3x3 with one x4 wildcard (first seen), total 32; solved by the player in 0:09 (today's average 0:23); the screen recording shows 8 swipes, rebuilt with video/sumbreak_moves.py"
+}

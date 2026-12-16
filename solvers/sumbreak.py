@@ -345,6 +345,10 @@ def replay(grid, moves):
 def solve(grid, guided=True):
     """Swipes ((from_r, from_c), (to_r, to_c)) that leave one tile, ordered for little
     pointer travel, or None. Pairing first, search for what pairing does not cover."""
+    bad = [v for row in grid for v in row
+           if isinstance(v, str) and not (v[:1] in "x+-/" and v[1:].isdigit())]
+    if bad:
+        raise ValueError(f"unreadable tiles {bad}")
     cols = len(grid[0])
     tree = pairing(grid)
     if tree is None:                               # '-N' or '/N' wildcards (or no answer)

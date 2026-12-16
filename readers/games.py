@@ -210,6 +210,27 @@ def _clusters(values, tol):
     return [sum(gr) / len(gr) for gr in groups]
 
 
+# Look-alike characters the text reader returns for the wildcard signs. On 2026-12-16 it read
+# the "×4" tile as the Cyrillic letter "х4", which looks the same but is a different character.
+_SUMBREAK_SIGNS = str.maketrans({
+    "×": "x", "X": "x", "х": "x", "Х": "x", "χ": "x", "✕": "x", "✖": "x", "*": "x",
+    "÷": "/", "−": "-", "–": "-", "—": "-", "＋": "+",
+})
+
+
+def sumbreak_value(text):
+    """Text read from one tile -> a number, a wildcard like 'x4', or '?text' if unreadable."""
+    t = text.translate(_SUMBREAK_SIGNS).replace(" ", "")
+    ops = [ch for ch in t if ch in "x+-/"]
+    if len(ops) == 1 and t.replace(ops[0], "").isdigit():
+        t = ops[0] + t.replace(ops[0], "")        # '2x' and 'x2' both mean multiply by 2
+    if t.isdigit():
+        return int(t)
+    if t[:1] in "x+-/" and t[1:].isdigit():
+        return t
+    return "?" + t
+
+
 def read_sumbreak(rgb):
     H, W = rgb.shape[:2]
     top, bottom = int(0.15 * H), int(0.58 * H)
@@ -233,16 +254,7 @@ def read_sumbreak(rgb):
     texts = ocr_slots(rgb, rects, mode="any")
     grid = [[None] * len(xs) for _ in ys]
     for (r, c), t in zip(where, texts):
-        t = t.replace("×", "x").replace("X", "x").replace("÷", "/").replace("−", "-").replace("–", "-").replace(" ", "")
-        ops = [ch for ch in t if ch in "x+-/"]
-        if len(ops) == 1 and t.replace(ops[0], "").isdigit():
-            t = ops[0] + t.replace(ops[0], "")        # '2x' and 'x2' both mean multiply by 2
-        if t.isdigit():
-            grid[r][c] = int(t)
-        elif t[:1] in "x+-/" and t[1:].isdigit():
-            grid[r][c] = t
-        else:
-            grid[r][c] = "?" + t
+        grid[r][c] = sumbreak_value(t)
     centers = {(r, c): (xs[c], ys[r]) for r in range(len(ys)) for c in range(len(xs))}
     return {"game": "sumbreak", "grid": grid}, {"centers": centers}
 
