@@ -1,0 +1,22 @@
+{
+  "game": "minisudoku",
+  "source": "samples/minisudoku_09.png",
+  "grid": [
+    "12....",
+    ".3..21",
+    "64...2",
+    "2...14",
+    "31..4.",
+    "....53"
+  ],
+  "note": "daily Mini Sudoku 2026-12-22, #498 'Sums of 22'; no finished screen",
+  "expected_partial": [
+    "124365",
+    "536421",
+    "641532",
+    "253614",
+    "315246",
+    "462153"
+  ],
+  "expected_from": "solver (unique solution)"
+}

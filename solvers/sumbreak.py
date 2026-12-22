@@ -23,10 +23,9 @@ Two ways to find the swipes:
 
 solve() tries pairing first, then search. Either way the swipes are then put in an order
 that moves the pointer little between them (a merge tree allows many orders); after
-pairing, a shortest-path search also looks for a shorter route over every other way to
-win. The swipes are replayed under the rules before they are returned.
+pairing, a second search also looks for a shorter route over the other ways to win.
+The swipes are replayed under the rules before they are returned.
 """
-import heapq
 import math
 
 
@@ -330,14 +329,15 @@ def order_for_travel(tree, cols):
     return min(nested(tree, []), near, key=travel)
 
 
-def shortest(grid, moves, limit=150, max_cells=16):
-    """Swipes with the least pointer travel of all winning orders, or `moves` if none is shorter.
-    Shortest-path search (Dijkstra) over (board, pointer cell): order_for_travel only orders the
-    one merge tree it is given, but another way to pair the tiles can be shorter still.
-    `moves` sets the length to beat. Whether a board can still be won is only checked when the
-    search reaches it, with pairing(). Gives up after checking `limit` boards (about 15 ms; ten
-    times more found 2 more cells on 11 real boards but cost 0.3 s), and does not
-    start above `max_cells` squares: there, showing that one board is lost can take seconds."""
+def shortest(grid, moves, keep=20, max_cells=16):
+    """Swipes with less pointer travel than `moves`, or `moves` if none is found.
+    order_for_travel only orders the one merge tree it is given; another way to pair the tiles
+    can be shorter still. Every answer has the same number of swipes, so this goes swipe by
+    swipe over all orders at once and keeps the `keep` boards reached with the least travel
+    that can still be won (checked with pairing()): a beam search.
+    keep=20 takes about 15 ms (worst 45) and found the shortest route on 11 of 12 real boards;
+    40 found it on all 12. Does not start above `max_cells` squares: there, showing that one
+    board is lost can take seconds."""
     rows, cols = len(grid), len(grid[0])
     n = rows * cols
     if n > max_cells:
@@ -363,44 +363,39 @@ def shortest(grid, moves, limit=150, max_cells=16):
                 return True
         return False
 
-    start = tuple(v for row in grid for v in row)
-    heap, came, count = [(0.0, 0, start, None, None)], {}, 0
-    while heap:
-        d, _, state, at, prev = heapq.heappop(heap)
-        if (state, at) in came:
-            continue
-        if sum(v is not None for v in state) == 1:
-            out, step = [], prev
-            while step is not None:
-                key, move = step
-                out.append(move)
-                step = came[key]
-            return out[::-1]
-        if len(winnable) > limit:
-            return moves
-        if not can_win(state):
-            continue
-        came[(state, at)] = prev
-        for i, a in enumerate(state):
-            if a is None:
-                continue
-            nd = d if at is None else d + dist[at][i]
-            if nd >= best:
-                continue
-            for j in nbrs[i]:
-                if state[j] is None:
+    # a kept board: (travel so far, tiles, pointer cell, swipes so far as (earlier swipes, swipe))
+    level = [(0.0, tuple(v for row in grid for v in row), None, None)]
+    for left in range(len(moves) - 1, -1, -1):         # swipes still to make after this one
+        reached = {}
+        for d, state, at, path in level:
+            for i, a in enumerate(state):
+                if a is None:
                     continue
-                m = merge(a, state[j])
-                if m is None:
+                nd = d if at is None else d + dist[at][i]
+                if nd >= best:
                     continue
-                nxt = list(state)
-                nxt[i], nxt[j] = None, m
-                nxt = tuple(nxt)
-                if (nxt, j) not in came and (nxt.count(None) == n - 1 or not stranded(
-                        nxt, [j] + nbrs[i] + nbrs[j])):
-                    count += 1
-                    heapq.heappush(heap, (nd, count, nxt, j, ((state, at), (pos[i], pos[j]))))
-    return moves
+                for j in nbrs[i]:
+                    m = None if state[j] is None else merge(a, state[j])
+                    if m is None:
+                        continue
+                    nxt = list(state)
+                    nxt[i], nxt[j] = None, m
+                    key = tuple(nxt), j
+                    if key not in reached or nd < reached[key][0]:
+                        reached[key] = nd, (path, (pos[i], pos[j])), i
+        level = []
+        for (state, j), (d, path, i) in sorted(reached.items(), key=lambda kv: kv[1][0]):
+            if left == 0 or not stranded(state, [j] + nbrs[i] + nbrs[j]) and can_win(state):
+                level.append((d, state, j, path))
+                if len(level) == keep:
+                    break
+    if not level:
+        return moves
+    out, path = [], level[0][3]
+    while path is not None:
+        path, move = path
+        out.append(move)
+    return out[::-1]
 
 
 def replay(grid, moves):

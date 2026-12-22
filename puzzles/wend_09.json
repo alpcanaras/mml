@@ -1,0 +1,25 @@
+{
+  "game": "wend",
+  "source": "samples/wend_09.png",
+  "grid": [
+    "#PYT#",
+    "#EBA#",
+    "YYMYY",
+    "RS#EI",
+    "ET#LD"
+  ],
+  "lengths": [
+    3,
+    4,
+    5,
+    7
+  ],
+  "note": "daily Wend 2026-12-22: three grey blocks of two squares; no finished screen",
+  "expected_words": [
+    "BAY",
+    "MYSTERY",
+    "TYPE",
+    "YIELD"
+  ],
+  "expected_from": "solver (best cover)"
+}

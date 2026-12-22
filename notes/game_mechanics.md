@@ -174,6 +174,10 @@
 - A full 4x4 of equal Sumbreak tiles can only end on one of the four centre cells (checked by trying
   every way to split it).
 
+## Seen on 2026-12-22 (seven screenshots, no recording)
+- Sumbreak (one empty square, total 32), Wend, Patches (6x6), Zip (6x6), Mini Sudoku #498 "Sums of 22",
+  Tango, Queens (7x7, under the "Sending 2 messages" banner). No finished screens, no times.
+
 ## Win signals
 - Queens: crowns turn gold; Reset / Undo / Hint grey out.
 - Tango: pieces glow; Reset greys out.

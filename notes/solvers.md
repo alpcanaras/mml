@@ -205,12 +205,19 @@ moves (taps / drags in iPhone points) to `out/<name>_plan.json` plus a picture `
     title now, so a message that mentions another game is not taken for it. Without a title, the
     game is told from what is under the board; Wend by its word slots, Sumbreak by its tiles.
     `experiments/title_banner.py` covers the title of every sample with a wrong game: 60/60 right.
-  - Sumbreak: a shortest-path search (`shortest`) looks for a shorter pointer route over all ways to
-    win, not only the first merge tree. Shorter on 2 of 11 real boards (4.8 -> 2.2 and 2.2 -> 2.0 cells)
-    for at most about 15 ms. With ten times the budget it is shorter on 5 of 11 (sumbreak_04 6.7 -> 5.7,
-    sumbreak_09 10.8 -> 9.7) but takes 40-120 ms on those; worth it only if the pointer needs more than
-    about 0.1 s per cell. Raise `limit` once that is measured.
+  - Sumbreak: a shortest-path search looked for a shorter pointer route over all ways to win, not only
+    the first merge tree. Shorter on 2 of 11 real boards. Replaced later that day, see the next point.
   - Both check scripts take name filters, so parts can run side by side.
+- 2026-12-22, later: that day's seven boards, all read and solved on the first run (67 boards, 68
+  screenshots). The Queens title was under LinkedIn's banner; the board alone was enough.
+  - Sumbreak: `shortest` is now a beam search. All answers have the same number of swipes, so it goes
+    swipe by swipe and keeps the 20 boards reached with the least travel that can still be won. The
+    old search stopped after 150 boards, mostly before it had finished a single route.
+    - Real boards: the shortest route on 11 of 12 (checked by searching every order). Shorter than one
+      merge tree on 5: sumbreak_01 4.8 -> 2.2, _04 6.7 -> 5.7, _07 2.2 -> 2.0, _09 10.8 -> 9.7,
+      _12 7.7 -> 7.1 cells. Still 0.2 too long on sumbreak_02.
+    - 120 random boards: 1.3 cells above the shortest with the old search, 0.1 with this one.
+    - Cost: about 15 ms, worst 45, against about 10 before. `keep=40` is exact on all 12 in about 20 ms, worst 60.
 
 ## Existing open-source solvers (checked 2026-12-10)
 
