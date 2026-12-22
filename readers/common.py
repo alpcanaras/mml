@@ -13,8 +13,11 @@ ROOT = Path(__file__).resolve().parent.parent
 OCR_BIN = ROOT / "bin" / "ocr"          # built from tools/ocr.swift (Apple Vision)
 
 GAMES = ["mini sudoku", "sumbreak", "crossclimb", "pinpoint", "patches", "queens", "tango", "wend", "zip"]
-# Lines from a game's own "How to play" box, for when the title is hidden.
-HOW_TO_PLAY = {"connect the dots": "zip", "fill every cell": "zip", "complete each shape": "patches"}
+# Words only one game shows under its board, for when the title is hidden.
+HOW_TO_PLAY = {"connect the dots": "zip", "fill every cell": "zip", "complete each shape": "patches",
+               "color region": "queens", "cannot touch each other": "queens",
+               "separated by a": "tango", "fill the grid so that": "tango",
+               "notes off": "minisudoku", "notes on": "minisudoku", "erase": "minisudoku"}
 
 
 def load(path):
@@ -37,6 +40,11 @@ def find_board(rgb):
     if best is None:
         raise ValueError("board not found")
     x, y, w, h = best
+    # The board is square and centred. The phone's volume slider can touch one side of it and
+    # stretch the outline (2026-12-17); the side further from the screen edge is the real one.
+    margin = max(x, W - x - w)
+    if abs(x - (W - x - w)) > 0.01 * W and abs(W - 2 * margin - h) < abs(w - h):
+        x, w = margin, W - 2 * margin
     t = max(2, w // 200)                    # step inside the frame line
     return x + t, y + t, w - 2 * t, h - 2 * t
 
@@ -180,28 +188,56 @@ def ocr_slots(rgb, rects, invert=False, mode="any", height=64, gap=22):
     return out
 
 
-def detect_game(rgb):
-    """Read the title at the top of the screen."""
-    H, W = rgb.shape[:2]
-    with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as f:
-        Image.fromarray(rgb[int(0.05 * H):int(0.13 * H)]).save(f.name)
-        found = run_ocr(f.name)
-    Path(f.name).unlink(missing_ok=True)
-    title = " ".join(o["text"] for o in found if o["kind"] == "text").lower()
-    for game in GAMES:
-        if game in title:
-            return game.replace(" ", "")
-    # The title can be hidden, e.g. by LinkedIn's "Sending 2 messages" banner after sharing a
-    # result: then read the whole screen and look for a game's own instructions or name.
+def _ocr_array(rgb):
     with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as f:
         Image.fromarray(rgb).save(f.name)
         found = run_ocr(f.name)
     Path(f.name).unlink(missing_ok=True)
-    text = " ".join(o["text"] for o in found if o["kind"] == "text").lower()
+    return [o for o in found if o["kind"] == "text"]
+
+
+def title_game(items, W):
+    """The game's own title: "in Queens", alone on its line and centred. A notification that
+    only mentions a game ("Queens chat: ...") covers the title and must not be taken for it."""
+    for o in items:
+        words = re.sub(r"^in\s+", "", o["text"].strip().lower())
+        x, _, w, _ = o["box"]
+        if words in GAMES and abs(x + w / 2 - W / 2) < 0.05 * W:
+            return words.replace(" ", "")
+    return None
+
+
+def detect_game(rgb):
+    """Read the title at the top of the screen; if something covers it, go by the board."""
+    H, W = rgb.shape[:2]
+    game = title_game(_ocr_array(rgb[int(0.05 * H):int(0.13 * H)]), W)
+    return game or detect_game_without_title(rgb)
+
+
+def detect_game_without_title(rgb):
+    """The title can be hidden by a notification, or by LinkedIn's "Sending 2 messages" banner
+    after sharing a result. Everything above the board is ignored here, because a banner can
+    hold any text. Below the board: the game's own instructions or buttons. The two games
+    that show none (Wend and Sumbreak) are told by what is drawn."""
+    H, W = rgb.shape[:2]
+    try:
+        x, y, w, h = find_board(rgb)
+        below = y + h
+    except ValueError:
+        x, below = None, int(0.55 * H)
+    text = " ".join(o["text"] for o in _ocr_array(rgb[below:])).lower()
     for phrase, game in HOW_TO_PLAY.items():
         if phrase in text:
             return game
-    for game in GAMES:
-        if game in text:
-            return game.replace(" ", "")
-    return None
+    if "hint" not in text:                      # not a board that is being played
+        return None
+    from .games import read_sumbreak, wend_lengths
+    if x is not None:
+        return "wend" if wend_lengths(rgb, (x, y, w, h)) else None
+    try:
+        grid = read_sumbreak(rgb)[0]["grid"]
+    except ValueError:
+        return None
+    tiles = [v for row in grid for v in row if v is not None]
+    good = [v for v in tiles if not str(v).startswith("?")]
+    return "sumbreak" if len(tiles) >= 2 and len(good) == len(tiles) else None

@@ -21,10 +21,12 @@ Two ways to find the swipes:
             Covers every wildcard, but can take seconds on 5x5 and larger, so it
             only runs for '-N' and '/N' wildcards (never seen on a real board yet).
 
-solve() tries pairing first, then search. Either way the swipes are then put in the
-order that moves the pointer least between them (a merge tree allows many orders),
-and replayed under the rules before they are returned.
+solve() tries pairing first, then search. Either way the swipes are then put in an order
+that moves the pointer little between them (a merge tree allows many orders); after
+pairing, a shortest-path search also looks for a shorter route over every other way to
+win. The swipes are replayed under the rules before they are returned.
 """
+import heapq
 import math
 
 
@@ -328,6 +330,79 @@ def order_for_travel(tree, cols):
     return min(nested(tree, []), near, key=travel)
 
 
+def shortest(grid, moves, limit=150, max_cells=16):
+    """Swipes with the least pointer travel of all winning orders, or `moves` if none is shorter.
+    Shortest-path search (Dijkstra) over (board, pointer cell): order_for_travel only orders the
+    one merge tree it is given, but another way to pair the tiles can be shorter still.
+    `moves` sets the length to beat. Whether a board can still be won is only checked when the
+    search reaches it, with pairing(). Gives up after checking `limit` boards (about 15 ms; ten
+    times more found 2 more cells on 11 real boards but cost 0.3 s), and does not
+    start above `max_cells` squares: there, showing that one board is lost can take seconds."""
+    rows, cols = len(grid), len(grid[0])
+    n = rows * cols
+    if n > max_cells:
+        return moves
+    pos = [divmod(i, cols) for i in range(n)]
+    dist = [[math.dist(a, b) for b in pos] for a in pos]
+    nbrs = [[j for j in range(n) if dist[i][j] == 1] for i in range(n)]
+    best = travel(moves) - 1e-9
+    winnable = {}
+
+    def can_win(state):
+        if state not in winnable:
+            winnable[state] = pairing([list(state[i:i + cols]) for i in range(0, n, cols)]) is not None
+        return winnable[state]
+
+    def stranded(state, cells):
+        """Quick test before pairing(): a number whose neighbours are all bigger or empty can
+        never merge again, because with 'x' and '+' wildcards values only grow."""
+        for k in cells:
+            v = state[k]
+            if isinstance(v, int) and not any(
+                    state[x] is not None and (isinstance(state[x], str) or state[x] <= v) for x in nbrs[k]):
+                return True
+        return False
+
+    start = tuple(v for row in grid for v in row)
+    heap, came, count = [(0.0, 0, start, None, None)], {}, 0
+    while heap:
+        d, _, state, at, prev = heapq.heappop(heap)
+        if (state, at) in came:
+            continue
+        if sum(v is not None for v in state) == 1:
+            out, step = [], prev
+            while step is not None:
+                key, move = step
+                out.append(move)
+                step = came[key]
+            return out[::-1]
+        if len(winnable) > limit:
+            return moves
+        if not can_win(state):
+            continue
+        came[(state, at)] = prev
+        for i, a in enumerate(state):
+            if a is None:
+                continue
+            nd = d if at is None else d + dist[at][i]
+            if nd >= best:
+                continue
+            for j in nbrs[i]:
+                if state[j] is None:
+                    continue
+                m = merge(a, state[j])
+                if m is None:
+                    continue
+                nxt = list(state)
+                nxt[i], nxt[j] = None, m
+                nxt = tuple(nxt)
+                if (nxt, j) not in came and (nxt.count(None) == n - 1 or not stranded(
+                        nxt, [j] + nbrs[i] + nbrs[j])):
+                    count += 1
+                    heapq.heappush(heap, (nd, count, nxt, j, ((state, at), (pos[i], pos[j]))))
+    return moves
+
+
 def replay(grid, moves):
     """True if the swipes are legal in this order and leave exactly one tile."""
     g = [list(row) for row in grid]
@@ -351,6 +426,7 @@ def solve(grid, guided=True):
         raise ValueError(f"unreadable tiles {bad}")
     cols = len(grid[0])
     tree = pairing(grid)
+    paired = tree is not None
     if tree is None:                               # '-N' or '/N' wildcards (or no answer)
         moves = search(grid, guided)
         if moves is None:
@@ -359,6 +435,8 @@ def solve(grid, guided=True):
     if tree is None or not isinstance(tree, tuple):
         return []                                  # a single tile: nothing to do
     moves = order_for_travel(tree, cols)
+    if paired:                                     # shortest() leans on pairing to spot lost boards
+        moves = shortest(grid, moves)
     if not replay(grid, moves):
         raise AssertionError("sumbreak: planned swipes do not replay")
     return moves

@@ -25,7 +25,7 @@
   exactly where the previous one ended, so if strokes can continue, those become one movement.
   Also: how soon after one swipe is the next accepted (a merge animates for ~0.15-0.2 s)?
   2026-12-16: a swipe that began 0.12 s after the previous merge's animation ended (0.32 s after
-  that swipe began) counted. Whether those two were one stroke can't be seen: screen recordings
+  that swipe began) counted. 2026-12-17: 0.03 s after it ended (0.23 s after) counted too, on other tiles. Whether those two were one stroke can't be seen: screen recordings
   don't show touches. Needs a deliberate try on the phone.
 
 ## Answered
@@ -153,6 +153,26 @@
   - Then the 8 queens, 0.4-1.2 s apart: red, green, orange, blue, purple, grey, yellow, tan. The X's
     around each queen come by themselves (automatic X's are on).
   - Last crown 8.9 s after the board appeared. MML: 16 taps, no thinking time.
+
+## Seen on 2026-12-17 to 2026-12-21 (15 screenshots and one recording)
+- 2026-12-17, from the recording:
+  - Sumbreak #30 (4x4, two x4, total 64): 0:19, average 0:36. Two false starts, each ended with a
+    reset, took 10.6 s; the attempt that worked took 7 s for its 11 swipes.
+    - Swipe starts in that attempt: 12.0, 12.48, 13.10, 13.57, 15.80, 16.37, 17.37, 17.60, 17.93, 18.67,
+      19.07 s. Closest pair that both counted: 0.23 s apart (17.37 and 17.60, on different tiles).
+      The second began 0.03 s after the first merge's animation ended. Before this: 0.32 s.
+    - Pointer path between swipes: 7.2 cells; MML's plan: 4.8.
+  - Wend #192: 0:21 (average 1:04). Patches #275 (8x8, 18 shapes): 0:20 (average 0:44). Zip #640: 0:04,
+    top 1% (average 0:16), about 3.5 s of drawing for 36 cells. Mini Sudoku #493: 1:03 (average 2:12).
+    All four finished boards = solver.
+- 2026-12-19: Patches with a "Difficulty HARD" label over the board (first seen): 8x8, 14 shapes, 12 of
+  them "any" and only one a fixed square. One answer.
+- 2026-12-20: Sumbreak with four wildcards (two x2, two x4) and a 128: total 256, the biggest so far.
+- 2026-12-21: Sumbreak, Wend, Mini Sudoku #497, Patches, Zip, Tango, Queens: screenshots only.
+- Things that can cover a board: the volume slider (left edge, after the volume button), a notification
+  or LinkedIn's own banner (title and clock), the small screenshot preview (bottom left).
+- A full 4x4 of equal Sumbreak tiles can only end on one of the four centre cells (checked by trying
+  every way to split it).
 
 ## Win signals
 - Queens: crowns turn gold; Reset / Undo / Hint grey out.

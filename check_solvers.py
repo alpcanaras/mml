@@ -1,8 +1,10 @@
 """Run every solver on the puzzles in puzzles/, compare with the known answers, time them.
 
-Usage:  .venv/bin/python check_solvers.py
+Usage:  .venv/bin/python check_solvers.py              all boards
+        .venv/bin/python check_solvers.py zip wend_07  only files starting with these names
 """
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -76,7 +78,10 @@ CHECKS = {"queens": check_queens, "tango": check_tango, "minisudoku": check_mini
           "patches": check_patches, "sumbreak": check_sumbreak, "wend": check_wend}
 
 if __name__ == "__main__":
+    names = tuple(sys.argv[1:])
     for f in sorted(PUZZLES.glob("*.json")):
+        if names and not f.stem.startswith(names):
+            continue
         p = json.loads(f.read_text())
         ok, ms, info, shown = CHECKS[p["game"]](p)
         print(f"{'PASS' if ok else 'FAIL'}  {f.stem:16s} {ms:9.2f} ms   {info}")

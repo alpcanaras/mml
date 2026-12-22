@@ -1,0 +1,22 @@
+{
+  "game": "minisudoku",
+  "source": "samples/minisudoku_08.png",
+  "grid": [
+    ".3..45",
+    "51.26.",
+    ".6....",
+    "....5.",
+    ".26.34",
+    "45..1."
+  ],
+  "note": "daily Mini Sudoku #497 'Tetromino', 2026-12-21; no finished screen",
+  "expected_partial": [
+    "632145",
+    "514263",
+    "365421",
+    "241356",
+    "126534",
+    "453612"
+  ],
+  "expected_from": "solver (unique solution)"
+}

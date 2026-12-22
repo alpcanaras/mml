@@ -1,0 +1,31 @@
+{
+  "game": "sumbreak",
+  "source": "samples/sumbreak_11.png",
+  "grid": [
+    [
+      1,
+      1,
+      null,
+      null
+    ],
+    [
+      1,
+      2,
+      16,
+      1
+    ],
+    [
+      1,
+      2,
+      4,
+      1
+    ],
+    [
+      null,
+      null,
+      1,
+      1
+    ]
+  ],
+  "note": "daily Sumbreak 2026-12-21: four empty squares, no wildcards, total 32; no finished screen. A notification covered the title and the clock; that strip is blanked out here"
+}

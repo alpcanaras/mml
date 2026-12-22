@@ -1,0 +1,96 @@
+{
+  "game": "patches",
+  "source": "samples/patches_09.png",
+  "rows": 6,
+  "cols": 6,
+  "clues": [
+    {
+      "cell": [
+        0,
+        2
+      ],
+      "shape": "wide",
+      "size": 3
+    },
+    {
+      "cell": [
+        0,
+        3
+      ],
+      "shape": "wide",
+      "size": 6
+    },
+    {
+      "cell": [
+        1,
+        1
+      ],
+      "shape": "any",
+      "size": null
+    },
+    {
+      "cell": [
+        4,
+        4
+      ],
+      "shape": "any",
+      "size": null
+    },
+    {
+      "cell": [
+        5,
+        2
+      ],
+      "shape": "square",
+      "size": 9
+    },
+    {
+      "cell": [
+        5,
+        3
+      ],
+      "shape": "tall",
+      "size": 4
+    }
+  ],
+  "note": "daily Patches 2026-12-21: 6x6; no finished screen",
+  "expected": [
+    [
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      3,
+      1,
+      5
+    ],
+    [
+      1,
+      0,
+      2,
+      2
+    ],
+    [
+      2,
+      4,
+      5,
+      5
+    ],
+    [
+      3,
+      0,
+      5,
+      2
+    ],
+    [
+      2,
+      3,
+      5,
+      3
+    ]
+  ],
+  "expected_from": "solver (unique solution)"
+}

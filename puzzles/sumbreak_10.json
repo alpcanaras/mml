@@ -1,0 +1,31 @@
+{
+  "game": "sumbreak",
+  "source": "samples/sumbreak_10.png",
+  "grid": [
+    [
+      "x2",
+      128,
+      1,
+      "x4"
+    ],
+    [
+      16,
+      32,
+      4,
+      4
+    ],
+    [
+      2,
+      2,
+      8,
+      4
+    ],
+    [
+      "x4",
+      2,
+      2,
+      "x2"
+    ]
+  ],
+  "note": "daily Sumbreak 2026-12-20: full 4x4 with two x2 and two x4 wildcards and a 128, total 256; no finished screen"
+}

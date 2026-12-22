@@ -12,7 +12,7 @@ Own solvers live in `solvers/` (plus `queens/`). Check them all with
 | Mini Sudoku | `solvers/minisudoku.py` | most-constrained-cell-first search | 6x6, unique | 0.1 ms |
 | Zip | `solvers/zip_path.py` (+ `zip_human.py` rules first) | path search, connectivity + dead-end cuts | 7x7, unique | 7 ms |
 | Patches | `solvers/patches.py` | candidate rectangles + exact cover | 6x6, unique | 0.3 ms |
-| Sumbreak | `solvers/sumbreak.py` | pairing level by level (search kept for - and / wildcards) | 3x3 to 10x10 | 0.1 ms (real) |
+| Sumbreak | `solvers/sumbreak.py` | pairing level by level (search kept for - and / wildcards), then shortest pointer route | 3x3 to 10x10 | 2-24 ms (real) |
 | Wend | `solvers/wend.py` | trie walk + exact cover, ranked by word frequency | 5x5 (2 covers, best one correct) | 9 ms |
 | Crossclimb | - | needs a language model for the clues | | |
 | Pinpoint | - | needs a language model | | |
@@ -194,6 +194,23 @@ moves (taps / drags in iPhone points) to `out/<name>_plan.json` plus a picture `
   - An unreadable tile now gives "board misread" instead of a crash.
   - `video/sumbreak_moves.py` treated every wildcard as an unreadable tile, so it found no swipes on a
     board that had one. Only tiles marked "?" count as unreadable now.
+- 2026-12-22: 60 boards (61 screenshots), all pass; 15 new ones from 2026-12-17 to 2026-12-21. Fixes:
+  - Patches: a pale grey-brown clue (colour strength 28-54 of 255) fell under the cut-off of 60 and was
+    missed, so the board had no answer. The cut-off is now 15; empty cells measure 0.
+  - Patches: a square clue with a number was read as "any", because the white digit counted as a notch.
+    The outline is filled in before it is measured.
+  - The volume slider touching the board made it look wider than it is ("grid size not found"). The board
+    is always square and centred, so the side further from the screen edge is taken as the real one.
+  - A notification over the title: only a line that is exactly the game's name and centred counts as a
+    title now, so a message that mentions another game is not taken for it. Without a title, the
+    game is told from what is under the board; Wend by its word slots, Sumbreak by its tiles.
+    `experiments/title_banner.py` covers the title of every sample with a wrong game: 60/60 right.
+  - Sumbreak: a shortest-path search (`shortest`) looks for a shorter pointer route over all ways to
+    win, not only the first merge tree. Shorter on 2 of 11 real boards (4.8 -> 2.2 and 2.2 -> 2.0 cells)
+    for at most about 15 ms. With ten times the budget it is shorter on 5 of 11 (sumbreak_04 6.7 -> 5.7,
+    sumbreak_09 10.8 -> 9.7) but takes 40-120 ms on those; worth it only if the pointer needs more than
+    about 0.1 s per cell. Raise `limit` once that is measured.
+  - Both check scripts take name filters, so parts can run side by side.
 
 ## Existing open-source solvers (checked 2026-12-10)
 

@@ -1,0 +1,25 @@
+{
+  "game": "wend",
+  "source": "samples/wend_08.png",
+  "grid": [
+    "GO#TO",
+    "RRPRU",
+    "A###O",
+    "MNDEA",
+    "WO#RK"
+  ],
+  "lengths": [
+    3,
+    4,
+    6,
+    7
+  ],
+  "note": "daily Wend 2026-12-21; no finished screen",
+  "expected_words": [
+    "OAK",
+    "PROGRAM",
+    "TOUR",
+    "WONDER"
+  ],
+  "expected_from": "solver (best cover)"
+}

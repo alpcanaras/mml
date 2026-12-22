@@ -122,12 +122,17 @@ def read_patches(rgb):
         for c in range(n):
             rect = cell_rect(box, n, r, c, inset=0.03)
             hsv = _hsv(crop(rgb, rect))
-            m = hsv[:, :, 1] > 60
+            # the board itself has no colour at all (0), the palest clue so far, a grey-brown
+            # one on 2026-12-19, only 28-54 out of 255: a cut-off of 60 missed it
+            m = hsv[:, :, 1] > 15
             if m.mean() < 0.05:
                 continue
             ys, xs = np.nonzero(m)
             bw, bh = xs.max() - xs.min() + 1, ys.max() - ys.min() + 1
-            aspect, fill = bw / bh, m.sum() / (bw * bh)
+            # fill the outline first: a white size number is not a notch in the shape
+            outline, _ = cv2.findContours(m.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+            solid = cv2.drawContours(np.zeros(m.shape, np.uint8), outline, -1, 1, cv2.FILLED)
+            aspect, fill = bw / bh, solid.sum() / (bw * bh)
             if aspect > 1.25:
                 shape = "wide"
             elif aspect < 0.8:
@@ -162,6 +167,27 @@ def read_patches(rgb):
 
 
 # ---------------------------------------------------------------- Wend
+def wend_lengths(rgb, box):
+    """Word lengths: rows of small grey slots below the board."""
+    x, y, w, h = box
+    H = rgb.shape[0]
+    area = rgb[y + h + 20:min(H, y + h + int(0.45 * h))]
+    g = cv2.cvtColor(area, cv2.COLOR_RGB2GRAY)
+    m = ((g > 200) & (g < 240)).astype(np.uint8)
+    _, _, stats, _ = cv2.connectedComponentsWithStats(m)
+    slot = 0.035 * w
+    boxes = [s for s in stats[1:] if slot < s[2] < 3 * slot and slot < s[3] < 3 * slot and 0.7 < s[2] / s[3] < 1.4]
+    # group slots into rows: a new row starts where the next slot's centre is half a slot lower
+    lengths, last = [], None
+    for bx, by, bw, bh, _ in sorted(boxes, key=lambda s: s[1] + s[3] / 2):
+        cy = by + bh / 2
+        if last is None or cy - last > bh / 2:
+            lengths.append(0)
+        lengths[-1] += 1
+        last = cy
+    return lengths
+
+
 def read_wend(rgb):
     box = inside_frame(rgb, find_board(rgb))
     n = grid_size(rgb, box, lo=4, hi=9, need=0.2)
@@ -178,23 +204,7 @@ def read_wend(rgb):
     letters = {cell: (t[:1] if t[:1].isalpha() else "?") for cell, t in zip(cells, texts)}
     grid = ["".join("#" if (r, c) in walls else letters[(r, c)] for c in range(n)) for r in range(n)]
 
-    # word lengths: rows of small grey slots below the board
-    x, y, w, h = box
-    H = rgb.shape[0]
-    area = rgb[y + h + 20:min(H, y + h + int(0.45 * h))]
-    g = cv2.cvtColor(area, cv2.COLOR_RGB2GRAY)
-    m = ((g > 200) & (g < 240)).astype(np.uint8)
-    k, labels, stats, cents = cv2.connectedComponentsWithStats(m)
-    slot = 0.035 * w
-    boxes = [s for s in stats[1:] if slot < s[2] < 3 * slot and slot < s[3] < 3 * slot and 0.7 < s[2] / s[3] < 1.4]
-    # group slots into rows: a new row starts where the next slot's centre is half a slot lower
-    lengths, last = [], None
-    for bx, by, bw, bh, _ in sorted(boxes, key=lambda s: s[1] + s[3] / 2):
-        cy = by + bh / 2
-        if last is None or cy - last > bh / 2:
-            lengths.append(0)
-        lengths[-1] += 1
-        last = cy
+    lengths = wend_lengths(rgb, box)
     return {"game": "wend", "grid": grid, "lengths": lengths}, {"box": box, "n": n}
 
 

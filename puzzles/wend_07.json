@@ -1,0 +1,30 @@
+{
+  "game": "wend",
+  "source": "samples/wend_07.png",
+  "more_sources": [
+    "samples/wend_07_volume_slider.png"
+  ],
+  "grid": [
+    "ATIORB",
+    "X##NEE",
+    "A#RKAT",
+    "L#E##I",
+    "ETS#SP",
+    "RED#ER"
+  ],
+  "lengths": [
+    5,
+    6,
+    7,
+    10
+  ],
+  "human_seconds": 21,
+  "note": "daily Wend #192, 2026-12-17: first 6x6 board with two L-shaped walls; solved by the player in 0:21 (today's average 1:04). more_sources: the same board with the phone's volume slider touching its left edge",
+  "expected_words": [
+    "BREAK",
+    "RELAXATION",
+    "RESPITE",
+    "RESTED"
+  ],
+  "expected_from": "the player's finished board in the recording"
+}

@@ -1,0 +1,59 @@
+{
+  "game": "tango",
+  "source": "samples/tango_07.png",
+  "grid": [
+    "......",
+    "......",
+    "......",
+    ".MSMM.",
+    ".M..M.",
+    ".S..S."
+  ],
+  "constraints": [
+    [
+      0,
+      1,
+      1,
+      1,
+      "x"
+    ],
+    [
+      0,
+      4,
+      1,
+      4,
+      "x"
+    ],
+    [
+      1,
+      1,
+      2,
+      1,
+      "x"
+    ],
+    [
+      1,
+      4,
+      2,
+      4,
+      "="
+    ],
+    [
+      2,
+      2,
+      2,
+      3,
+      "="
+    ]
+  ],
+  "note": "daily Tango 2026-12-21; no finished screen",
+  "expected": [
+    "MSSMMS",
+    "SMMSSM",
+    "MSMMSS",
+    "SMSMMS",
+    "SMSSMM",
+    "MSMSSM"
+  ],
+  "expected_from": "solver (unique solution)"
+}

@@ -1,0 +1,23 @@
+{
+  "game": "minisudoku",
+  "source": "samples/minisudoku_07.png",
+  "grid": [
+    "2.6...",
+    "...2..",
+    ".1..5.",
+    ".4..2.",
+    "..4...",
+    "...3.6"
+  ],
+  "human_seconds": 63,
+  "note": "daily Mini Sudoku #493 'Steep Fall', 2026-12-17; solved by the player in 1:03 (today's average 2:12)",
+  "expected_partial": [
+    "256134",
+    "431265",
+    "612453",
+    "543621",
+    "364512",
+    "125346"
+  ],
+  "expected_from": "the player's finished board in the recording"
+}

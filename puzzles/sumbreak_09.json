@@ -1,0 +1,31 @@
+{
+  "game": "sumbreak",
+  "source": "samples/sumbreak_09.png",
+  "grid": [
+    [
+      2,
+      1,
+      1,
+      null
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      1,
+      1,
+      1
+    ],
+    [
+      null,
+      1,
+      1,
+      1
+    ]
+  ],
+  "note": "daily Sumbreak 2026-12-19: 14 tiles, only 1s and 2s, total 16; no finished screen"
+}
