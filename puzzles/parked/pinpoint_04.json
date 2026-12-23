@@ -1,0 +1,21 @@
+{
+  "game": "pinpoint",
+  "number": 967,
+  "date": "2026-12-23",
+  "source": "screen recording (444x960), frames not saved",
+  "clues": [
+    "Pan",
+    "Nike",
+    "Demeter",
+    "Poseidon",
+    "Zeus"
+  ],
+  "answer": "Names of Greek gods",
+  "human_wrong_guesses": [
+    "cake flip kitchen utensil metal flat",
+    "sports"
+  ],
+  "human_clues_used": 3,
+  "today_average_clues": 3,
+  "note": "the first two clues have a common second meaning (a pan, the sports brand)"
+}

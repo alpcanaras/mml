@@ -217,8 +217,8 @@ def detect_game(rgb):
 def detect_game_without_title(rgb):
     """The title can be hidden by a notification, or by LinkedIn's "Sending 2 messages" banner
     after sharing a result. Everything above the board is ignored here, because a banner can
-    hold any text. Below the board: the game's own instructions or buttons. The two games
-    that show none (Wend and Sumbreak) are told by what is drawn."""
+    hold any text. Below the board: the game's own instructions or buttons. Boards that
+    show none (Wend, Sumbreak, Zip's bonus puzzle) are told by what is drawn."""
     H, W = rgb.shape[:2]
     try:
         x, y, w, h = find_board(rgb)
@@ -231,9 +231,14 @@ def detect_game_without_title(rgb):
             return game
     if "hint" not in text:                      # not a board that is being played
         return None
-    from .games import read_sumbreak, wend_lengths
+    from .games import read_sumbreak, read_zip, wend_lengths
     if x is not None:
-        return "wend" if wend_lengths(rgb, (x, y, w, h)) else None
+        if wend_lengths(rgb, (x, y, w, h)):
+            return "wend"
+        try:                                    # Zip's bonus puzzle has its instructions above the board
+            return "zip" if 1 in [k for *_, k in read_zip(rgb)[0]["numbers"]] else None
+        except ValueError:
+            return None
     try:
         grid = read_sumbreak(rgb)[0]["grid"]
     except ValueError:

@@ -90,7 +90,8 @@ def read_zip(rgb):
                 half = int(0.34 * d)
                 rects.append((mx - half, my - half, 2 * half, 2 * half))
     texts = ocr_slots(rgb, rects, invert=True, mode="digits")
-    numbers = [[r, c, int(t)] for (r, c), t in zip(dots, texts) if t.isdigit()]
+    # bonus puzzles hide some numbers behind a "?"; a number that could not be read is treated the same
+    numbers = [[r, c, int(t) if t.isdigit() else "?"] for (r, c), t in zip(dots, texts)]
 
     # walls: a thick dark bar on an edge between two cells
     x, y, w, h = box
@@ -243,7 +244,7 @@ def sumbreak_value(text):
 
 def read_sumbreak(rgb):
     H, W = rgb.shape[:2]
-    top, bottom = int(0.15 * H), int(0.58 * H)
+    top, bottom = int(0.15 * H), int(0.72 * H)      # a board with 3 columns has bigger gaps and reaches 0.69
     hsv = _hsv(rgb[top:bottom])
     m = ((hsv[:, :, 1] > 50) & (hsv[:, :, 2] > 120)).astype(np.uint8)
     m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))

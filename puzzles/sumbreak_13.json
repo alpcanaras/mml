@@ -1,0 +1,27 @@
+{
+  "game": "sumbreak",
+  "source": "samples/sumbreak_13.png",
+  "grid": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      4
+    ],
+    [
+      1,
+      8,
+      4
+    ],
+    [
+      1,
+      4,
+      4
+    ]
+  ],
+  "note": "daily Sumbreak 2026-12-23: 3 columns x 4 rows, total 32; no finished screen"
+}

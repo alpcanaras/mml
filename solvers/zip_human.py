@@ -45,7 +45,9 @@ class Board:
                         self.edges.append((u, v))
         self.numbers = [list(x) for x in numbers]
         self.num_at = {r * cols + c: k for r, c, k in numbers}
-        last = max(self.num_at.values())
+        shown = [k for k in self.num_at.values() if k != "?"]
+        self.shown = set(shown)
+        last = len(self.num_at) if len(shown) < len(self.num_at) else max(shown)
         self.start = next(i for i, k in self.num_at.items() if k == 1)
         self.end = next(i for i, k in self.num_at.items() if k == last)
         self.need = [2] * self.n
@@ -104,11 +106,17 @@ def segments(b, st):
     return comp, pieces
 
 
-def in_order(nums):
+def in_order(nums, shown=()):
+    """Can the numbers met along a piece of line be consecutive, up or down? A hidden "?" must
+    then stand for a number that is not shown anywhere on the board."""
     if len(nums) < 2:
         return True
-    d = nums[1] - nums[0]
-    return d in (1, -1) and all(y - x == d for x, y in zip(nums, nums[1:]))
+    known = [(i, k) for i, k in enumerate(nums) if k != "?"]
+    if not known:
+        return True
+    i0, k0 = known[0]
+    return any(all((k0 + d * (i - i0) == k) if k != "?" else (k0 + d * (i - i0) > 0 and k0 + d * (i - i0) not in shown)
+                   for i, k in enumerate(nums)) for d in (1, -1))
 
 
 # ---------- tier 1 rules: each returns [(edge, IN/OUT)] ----------
@@ -137,7 +145,7 @@ def rule_corner(b, st):
 
 def _check_pieces(b, pieces):
     for p in pieces:
-        if not in_order([b.num_at[x] for x in p if x in b.num_at]):
+        if not in_order([b.num_at[x] for x in p if x in b.num_at], b.shown):
             raise Contradiction("numbers out of order")
         if b.start in p and b.end in p and len(p) < b.n:
             raise Contradiction("finished too early")
@@ -164,7 +172,7 @@ def rule_order(b, st):
             continue                       # not at a piece end; "cell full" deals with it
         merged = a + c
         nums = [b.num_at[x] for x in merged if x in b.num_at]
-        if not in_order(nums) or (b.start in merged and b.end in merged and len(merged) < b.n):
+        if not in_order(nums, b.shown) or (b.start in merged and b.end in merged and len(merged) < b.n):
             out.append((e, OUT))
     return out
 
@@ -309,6 +317,9 @@ def try_it(b, st, rules):
 
 def solve(rows, cols, numbers, walls=(), tiers=2, fallback=True, rules=None):
     """Returns (path, steps, how). steps: [(rule name, [(edge name, 'draw'/'close')...])]."""
+    if any(k == "?" for *_, k in numbers) and not any(k == len(numbers) for *_, k in numbers):
+        sols = zip_path.solve(rows, cols, numbers, walls, limit=1)      # the end is hidden: the rules need it
+        return (sols[0] if sols else None), [], "search"
     b = Board(rows, cols, numbers, walls)
     st = [UNKNOWN] * len(b.edges)
     raw = []

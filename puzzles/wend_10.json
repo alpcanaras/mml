@@ -1,0 +1,26 @@
+{
+  "game": "wend",
+  "source": "samples/wend_10.png",
+  "grid": [
+    "ONUR#",
+    "DNUTU",
+    "LL#RR",
+    "AEDIE",
+    "#YDLE"
+  ],
+  "lengths": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "human_seconds": 47,
+  "note": "daily Wend #198, 2026-12-23",
+  "expected_words": [
+    "ALLEY",
+    "NURTURE",
+    "RIDDLE",
+    "UNDO"
+  ],
+  "expected_from": "the player's finished board"
+}

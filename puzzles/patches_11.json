@@ -1,0 +1,97 @@
+{
+  "game": "patches",
+  "source": "samples/patches_11.png",
+  "rows": 6,
+  "cols": 6,
+  "clues": [
+    {
+      "cell": [
+        0,
+        3
+      ],
+      "shape": "any",
+      "size": 4
+    },
+    {
+      "cell": [
+        1,
+        4
+      ],
+      "shape": "any",
+      "size": 5
+    },
+    {
+      "cell": [
+        2,
+        5
+      ],
+      "shape": "any",
+      "size": null
+    },
+    {
+      "cell": [
+        3,
+        0
+      ],
+      "shape": "any",
+      "size": 6
+    },
+    {
+      "cell": [
+        4,
+        1
+      ],
+      "shape": "any",
+      "size": 12
+    },
+    {
+      "cell": [
+        5,
+        2
+      ],
+      "shape": "any",
+      "size": null
+    }
+  ],
+  "human_seconds": 7,
+  "note": "daily Patches #281, 2026-12-23: 6x6, all six shapes are 'any'",
+  "expected": [
+    [
+      0,
+      1,
+      0,
+      4
+    ],
+    [
+      1,
+      4,
+      5,
+      4
+    ],
+    [
+      0,
+      5,
+      5,
+      5
+    ],
+    [
+      0,
+      0,
+      5,
+      0
+    ],
+    [
+      1,
+      1,
+      4,
+      3
+    ],
+    [
+      5,
+      1,
+      5,
+      3
+    ]
+  ],
+  "expected_from": "the player's finished board"
+}

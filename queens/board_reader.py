@@ -46,10 +46,11 @@ def find_board(gray: np.ndarray) -> tuple[int, int, int, int]:
     if best is None:
         raise ValueError("could not find the board frame")
     x, y, w, h = best
-    # Step inward past the thick frame: walk from the edge until pixels turn light.
-    mid_y = y + h // 2
+    # Step inward past the thick frame: walk from the edge until most pixels turn light. One row of
+    # pixels is not enough: it can run along a thick region border (2026-12-23, an 8x8 board with
+    # a border through the middle).
     t = 0
-    while gray[mid_y, x + t] < 100 and t < w // 10:
+    while np.median(gray[y:y + h, x + t]) < 100 and t < w // 10:
         t += 1
     return x + t, y + t, w - 2 * t, h - 2 * t
 

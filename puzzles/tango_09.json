@@ -1,0 +1,53 @@
+{
+  "game": "tango",
+  "source": "samples/tango_09.png",
+  "grid": [
+    "MS....",
+    "......",
+    "....MS",
+    "SS....",
+    "......",
+    "....SM"
+  ],
+  "constraints": [
+    [
+      1,
+      1,
+      1,
+      2,
+      "="
+    ],
+    [
+      1,
+      3,
+      1,
+      4,
+      "="
+    ],
+    [
+      4,
+      1,
+      4,
+      2,
+      "="
+    ],
+    [
+      4,
+      3,
+      4,
+      4,
+      "="
+    ]
+  ],
+  "human_seconds": 20,
+  "note": "daily Tango #807, 2026-12-23",
+  "expected": [
+    "MSSMMS",
+    "SMMSSM",
+    "MMSSMS",
+    "SSMMSM",
+    "MSSMMS",
+    "SMMSSM"
+  ],
+  "expected_from": "the player's finished board"
+}

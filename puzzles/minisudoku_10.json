@@ -1,0 +1,23 @@
+{
+  "game": "minisudoku",
+  "source": "samples/minisudoku_10.png",
+  "grid": [
+    "......",
+    "246...",
+    "4.2...",
+    "...2.1",
+    "...415",
+    "......"
+  ],
+  "human_seconds": 53,
+  "note": "daily Mini Sudoku #499 'Even Up', 2026-12-23",
+  "expected_partial": [
+    "531624",
+    "246153",
+    "412536",
+    "365241",
+    "623415",
+    "154362"
+  ],
+  "expected_from": "the player's finished board"
+}

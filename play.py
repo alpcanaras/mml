@@ -66,7 +66,11 @@ def plan(game, rgb):
         return moves, "6x6"
     if game == "zip":
         # corner/pocket rules first, then search: cuts the slowest boards from ~270 ms to ~40 ms
-        path = zip_human.solve(puzzle["rows"], puzzle["cols"], puzzle["numbers"], puzzle["walls"], tiers=1)[0]
+        board = puzzle["rows"], puzzle["cols"], puzzle["numbers"], puzzle["walls"]
+        hidden = sum(k == "?" for *_, k in puzzle["numbers"])
+        if hidden and len(zip_path.solve(*board)) > 1:
+            raise ValueError(f"{hidden} hidden numbers leave more than one answer")
+        path = zip_human.solve(*board, tiers=1)[0]
         return [("drag", [cc(r, c) for r, c in zip_path.drag_points(path)])], f"{puzzle['rows']}x{puzzle['cols']}"
     if game == "patches":
         rects = patches.solve(puzzle["rows"], puzzle["cols"], puzzle["clues"], limit=1)[0]

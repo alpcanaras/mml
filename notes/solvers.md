@@ -219,6 +219,20 @@ moves (taps / drags in iPhone points) to `out/<name>_plan.json` plus a picture `
     - 120 random boards: 1.3 cells above the shortest with the old search, 0.1 with this one.
     - Cost: about 15 ms, worst 45, against about 10 before. `keep=40` is exact on all 12 in about 20 ms, worst 60.
 
+- 2026-12-23: eight more boards (75 boards, 76 screenshots). Three failed at first:
+  - Sumbreak 3x4: the reader stopped at 58% of the screen height and lost the bottom row. Now 72%.
+  - Queens 8x8: the frame was measured along one row of pixels in the middle of the board. With a thick
+    region border on that row the frame looked 122 px wide. Now the whole height counts (median).
+  - Zip bonus puzzle: hidden numbers are read as "?". `zip_path` lets the line onto a "?" only when the next
+    number is not shown anywhere; the rule solver treats it the same way. If the last number is hidden,
+    the line may end on any "?".
+    - Tested by hiding random numbers on the known boards, 120 times: 97 still had one answer, all right.
+    - `play.py` refuses a board where the hidden numbers leave more than one answer.
+    - A number the reader cannot make out is now also passed on as "?", so one bad digit no longer has
+      to lose the board.
+  - Without a title the bonus puzzle is told by its dots, since its instructions are above the board.
+  - Sumbreak route on the new board: 6.2 cells, the shortest possible (7.1 with one merge tree).
+
 ## Existing open-source solvers (checked 2026-12-10)
 
 Usable code (license allows reuse):

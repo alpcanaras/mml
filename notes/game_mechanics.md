@@ -178,6 +178,25 @@
 - Sumbreak (one empty square, total 32), Wend, Patches (6x6), Zip (6x6), Mini Sudoku #498 "Sums of 22",
   Tango, Queens (7x7, under the "Sending 2 messages" banner). No finished screens, no times.
 
+## Seen on 2026-12-23 (12 screenshots and one recording)
+- Sumbreak: first board with 3 columns x 4 rows (total 32). The gaps are bigger, so it reaches 69% of the
+  screen height; 4x4 boards end above 58%. Start screenshot only.
+- Zip bonus puzzle (first seen), 0:11. Offered as "Congrats! You've unlocked a bonus Zip puzzle" on the
+  result page, under the win streak. 6x6, ten dots, four of them hidden behind a "?".
+  - Its instructions sit above the board: "Some numbers are hidden - follow the correct path to reveal them".
+  - A "?" turns into its number only when the line reaches it at the right moment. When the player came
+    to a hidden dot too early it stayed "?", and the line could still go on. So a "?" that opens means the
+    order is right so far.
+  - The dot spins as it opens; the player kept drawing through that. No wait needed.
+  - One answer, without knowing the hidden numbers. MML can draw it in one drag.
+- Wend #198: 0:47 (average 1:12). Patches #281: 0:07, top 5% (average 0:36). Zip #646: 0:05, top 1%
+  (average 0:14). Mini Sudoku #499: 0:53, top 10% (average 1:47). Tango #807: 0:20, no mistakes, top 5%
+  (average 0:56). Queens #967: 0:10. Every finished board = solver.
+- Crossclimb #967: 1:00, top 50% (average 1:17). About 20 s went on one word (DARN) and 16 s on the last
+  (LAWN). Data in `puzzles/parked/crossclimb_06.json`.
+- Pinpoint #967: 3 guesses (average 3): Pan, Nike, Demeter. Both wrong guesses followed the everyday
+  meaning of the clue. Data in `puzzles/parked/pinpoint_04.json`.
+
 ## Win signals
 - Queens: crowns turn gold; Reset / Undo / Hint grey out.
 - Tango: pieces glow; Reset greys out.
