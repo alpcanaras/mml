@@ -12,7 +12,7 @@ Own solvers live in `solvers/` (plus `queens/`). Check them all with
 | Mini Sudoku | `solvers/minisudoku.py` | most-constrained-cell-first search | 6x6, unique | 0.1 ms |
 | Zip | `solvers/zip_path.py` (+ `zip_human.py` rules first) | path search, connectivity + dead-end cuts | 7x7, unique | 7 ms |
 | Patches | `solvers/patches.py` | candidate rectangles + exact cover | 6x6, unique | 0.3 ms |
-| Sumbreak | `solvers/sumbreak.py` | pairing level by level (search kept for - and / wildcards), then shortest pointer route | 3x3 to 10x10 | 2-24 ms (real) |
+| Sumbreak | `solvers/sumbreak.py` | pairing level by level (search kept for - and / wildcards), then shortest pointer route | 3x3 to 10x10 | 2-40 ms (real) |
 | Wend | `solvers/wend.py` | trie walk + exact cover, ranked by word frequency | 5x5 (2 covers, best one correct) | 9 ms |
 | Crossclimb | - | needs a language model for the clues | | |
 | Pinpoint | - | needs a language model | | |
@@ -232,6 +232,41 @@ moves (taps / drags in iPhone points) to `out/<name>_plan.json` plus a picture `
       to lose the board.
   - Without a title the bonus puzzle is told by its dots, since its instructions are above the board.
   - Sumbreak route on the new board: 6.2 cells, the shortest possible (7.1 with one merge tree).
+- 2026-12-26: 15 more boards, from 25 and 26 December (90 boards, 91 screenshots). The five screenshots
+  were read and solved on the first run. Frames of small recordings (296 pixels wide) were not: of 57,
+  15 were right, 27 refused, and 15 were read wrong without any warning. Fixes:
+  - `play.py` only plays a board that has exactly one answer (`answer`). A misread board nearly always
+    has none, or several. Only Sumbreak and Wend may have more. For Zip this needed `zip_human.answers`,
+    which costs about 3 ms, 26 at most.
+  - The board's outline ran on into the buttons below it. `inside_frame_line` looks for the frame line
+    itself, from the outside. Boxes now differ by at most 0.7% between picture sizes.
+  - Tango: an '=' was read as 'x', because its gap was looked for at a fixed grey level. Now it is
+    compared with the sign's own darkest pixel.
+  - Zip walls, Queens lines, Patches shapes and size numbers: distances and cut-offs follow the size and
+    colours of the picture, not fixed pixel counts and grey levels.
+  - Wend: the word slots always sit at the same place below the board, so those places are looked at.
+  - Text less than 24 pixels tall is enlarged before the ink is cut out. An "A" counts as a 4.
+  - `experiments/title_banner.py`: 90/90 right.
+  - Now all 57 frames are right. `experiments/small_pictures.py` shrinks every sample:
+    588 pixels wide 76/76 right, 444 80/80, 296 78/80 with 2 refused, none wrong. (Before, on the first 75
+    boards: 52 right and 8 wrong at 444, 24 right and 11 wrong at 296.)
+  - Sumbreak has many ways to win, so counting answers does not protect it. `check_by_size` reads each
+    number a second time from the size of its circle (rule in `game_mechanics.md`), in about 1.5 ms.
+    `experiments/sumbreak_sizes.py` misreads one number on purpose, 340 times: without the check 337
+    are refused and 3 played wrong; with it 271 are put right, 68 refused, 1 played wrong (a '+2' read
+    as '+7': wildcards all have one size).
+  - Sumbreak: `solve` stops when `pairing` finds no answer; it used to go on with the full search. On
+    the 5x5 board with one number misread, that was still running after 6 s in 18 of 58 cases; pairing
+    needs less than 1 ms. Pairing against trying every swipe, on 126,175 random boards (2x2 to 3x4,
+    numbers, xN, +N): the same verdict every time.
+  - Sumbreak routes: 26 December 6.06 cells, the shortest possible. 25 December (5x5) 14.90; the shortest
+    is 14.49 (all orders tried).
+    - `shortest` does not start above 16 squares. A search with a work limit saved 1.5-2 cells on
+      made-up 5x5 boards for 45-100 ms, but nothing on the real one, so it is not used.
+    - 100 made-up 4x4 boards: the shortest route on 73 of the 90 that could be searched in full; 6.51
+      cells on average against 6.45. Trying every order takes longer than that saves.
+  - `video/sumbreak_moves.py`: reads the number inside each tile, can start in the middle of a game, tells
+    a reset by the number of tiles, and shows a last merge with a wildcard.
 
 ## Existing open-source solvers (checked 2026-12-10)
 

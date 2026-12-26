@@ -1,0 +1,29 @@
+{
+  "game": "wend",
+  "source": "samples/wend_12.png",
+  "grid": [
+    "ECSER##",
+    "NORICDO",
+    "T##GILC",
+    "ILI#NAT",
+    "WAGH##R",
+    "TCOTENI",
+    "##USTIC"
+  ],
+  "lengths": [
+    8,
+    8,
+    8,
+    8,
+    8
+  ],
+  "note": "daily Wend #201, 2026-12-26: five words of 8 letters",
+  "expected_words": [
+    "ACOUSTIC",
+    "CRESCENT",
+    "DOCTRINE",
+    "ORIGINAL",
+    "TWILIGHT"
+  ],
+  "expected_from": "solver (best cover)"
+}

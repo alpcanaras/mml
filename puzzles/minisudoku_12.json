@@ -1,0 +1,23 @@
+{
+  "game": "minisudoku",
+  "source": "samples/minisudoku_12.png",
+  "grid": [
+    "1.23..",
+    "6....1",
+    ".....3",
+    "5.....",
+    "4....2",
+    "..14.6"
+  ],
+  "human_seconds": 111,
+  "note": "daily Mini Sudoku #502 'Gridlock (Hard)', 2026-12-26; solved by the player in 1:51 without hints (today's average 2:51)",
+  "expected_partial": [
+    "142365",
+    "635241",
+    "264513",
+    "513624",
+    "456132",
+    "321456"
+  ],
+  "expected_from": "the player's finished board in the recording"
+}

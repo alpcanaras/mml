@@ -315,6 +315,24 @@ def try_it(b, st, rules):
     return []
 
 
+def answers(rows, cols, numbers, walls=(), limit=2):
+    """Up to `limit` paths: the rules first, then a search of what they leave open. A rule only draws
+    or closes what every answer shares, so a path found by the rules alone is the only one."""
+    if any(k == "?" for *_, k in numbers) and not any(k == len(numbers) for *_, k in numbers):
+        return zip_path.solve(rows, cols, numbers, walls, limit)       # the end is hidden: the rules need it
+    b = Board(rows, cols, numbers, walls)
+    st = [UNKNOWN] * len(b.edges)
+    try:
+        propagate(b, st)
+    except Contradiction:
+        return []
+    path = solved_path(b, st)
+    if path is not None:
+        return [path]
+    closed = [[*divmod(u, cols), *divmod(v, cols)] for e, (u, v) in enumerate(b.edges) if st[e] == OUT]
+    return zip_path.solve(rows, cols, numbers, list(walls) + closed, limit)
+
+
 def solve(rows, cols, numbers, walls=(), tiers=2, fallback=True, rules=None):
     """Returns (path, steps, how). steps: [(rule name, [(edge name, 'draw'/'close')...])]."""
     if any(k == "?" for *_, k in numbers) and not any(k == len(numbers) for *_, k in numbers):

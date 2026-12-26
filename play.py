@@ -43,46 +43,62 @@ def keypad_keys(rgb, box):
     return {d: (cols[(d - 1) % 3], ys[(d - 1) // 3]) for d in range(1, 7)}
 
 
+def answer(game, p):
+    """The answer to a puzzle in the format of puzzles/*.json. A daily board has exactly one answer,
+    so none or two means it was misread, and then it is better to stop than to play a wrong one.
+    Two games only need one: Sumbreak has many ways to win, and in Wend a second set of words can
+    fit by chance (the one with the most common words is taken)."""
+    if game == "queens":
+        found = solve_queens(p["regions"])
+    elif game == "tango":
+        found = tango.solve(p["grid"], p["constraints"])
+    elif game == "minisudoku":
+        found = minisudoku.solve(p["grid"])
+    elif game == "patches":
+        found = patches.solve(p["rows"], p["cols"], p["clues"])
+    elif game == "zip":
+        found = zip_human.answers(p["rows"], p["cols"], p["numbers"], p["walls"])
+    elif game == "wend":
+        found = wend.solve(p["grid"], p["lengths"])[:1]
+    elif game == "sumbreak":
+        moves = sumbreak.solve(p["grid"])
+        found = [moves] if moves else []
+    else:
+        raise ValueError(f"no player for {game}")
+    if len(found) != 1:
+        raise ValueError("more than one answer" if found else "no answer")
+    return found[0]
+
+
 def plan(game, rgb):
     """Returns (moves, info). Each move: ('tap', (x, y), times) or ('drag', [(x, y), ...])."""
     if game == "queens":
         board, _ = read_queens(rgb)
-        sols = solve_queens(board.regions)
-        order = tap_order([(r, c) for r, c in enumerate(sols[0])])
+        order = tap_order(list(enumerate(answer(game, {"regions": board.regions}))))
         return [("tap", board.cell_center(r, c), 2) for r, c in order], f"{board.n}x{board.n}"
 
     puzzle, geo = READERS[game](rgb)
+    sol = answer(game, puzzle)
     cc = (lambda r, c: cell_center(geo["box"], geo["n"], r, c)) if "box" in geo else None
 
     if game == "tango":
-        sol = tango.solve(puzzle["grid"], puzzle["constraints"], limit=1)[0]
         return [("tap", cc(r, c), k) for r, c, k in tango.taps(puzzle["grid"], sol)], "6x6"
     if game == "minisudoku":
-        sol = minisudoku.solve(puzzle["grid"], limit=1)[0]
         keys = keypad_keys(rgb, geo["box"])
         moves = []
         for r, c, d in minisudoku.taps(puzzle["grid"], sol):
             moves += [("tap", cc(r, c), 1), ("tap", keys[d], 1)]
         return moves, "6x6"
     if game == "zip":
-        # corner/pocket rules first, then search: cuts the slowest boards from ~270 ms to ~40 ms
-        board = puzzle["rows"], puzzle["cols"], puzzle["numbers"], puzzle["walls"]
-        hidden = sum(k == "?" for *_, k in puzzle["numbers"])
-        if hidden and len(zip_path.solve(*board)) > 1:
-            raise ValueError(f"{hidden} hidden numbers leave more than one answer")
-        path = zip_human.solve(*board, tiers=1)[0]
-        return [("drag", [cc(r, c) for r, c in zip_path.drag_points(path)])], f"{puzzle['rows']}x{puzzle['cols']}"
+        return [("drag", [cc(r, c) for r, c in zip_path.drag_points(sol)])], f"{puzzle['rows']}x{puzzle['cols']}"
     if game == "patches":
-        rects = patches.solve(puzzle["rows"], puzzle["cols"], puzzle["clues"], limit=1)[0]
-        return [("drag", [cc(r0, c0), cc(r1, c1)]) for r0, c0, r1, c1 in rects], f"{puzzle['rows']}x{puzzle['cols']}"
+        return [("drag", [cc(r0, c0), cc(r1, c1)]) for r0, c0, r1, c1 in sol], f"{puzzle['rows']}x{puzzle['cols']}"
     if game == "wend":
-        best = wend.solve(puzzle["grid"], puzzle["lengths"])[0]
-        return [("drag", [cc(r, c) for r, c in zip_path.drag_points(list(p))]) for _, p in best], \
-            " ".join(w for w, _ in best)
+        return [("drag", [cc(r, c) for r, c in zip_path.drag_points(list(p))]) for _, p in sol], \
+            " ".join(w for w, _ in sol)
     if game == "sumbreak":
-        moves = sumbreak.solve(puzzle["grid"])
         ctr = geo["centers"]
-        return [("drag", [ctr[a], ctr[b]]) for a, b in moves], f"{len(puzzle['grid'])}x{len(puzzle['grid'][0])}"
+        return [("drag", [ctr[a], ctr[b]]) for a, b in sol], f"{len(puzzle['grid'])}x{len(puzzle['grid'][0])}"
     raise ValueError(f"no player for {game}")
 
 
@@ -117,11 +133,7 @@ def main(path):
         return
     try:
         moves, info = plan(game, rgb)
-    except (IndexError, TypeError):
-        # every daily board has exactly one answer, so "no answer" means the board was misread
-        print(f"{Path(path).name}: {game} - no solution found, the board was probably misread")
-        return
-    except ValueError as e:
+    except (ValueError, IndexError) as e:
         print(f"{Path(path).name}: {game} - board misread: {e}")
         return
     t3 = time.perf_counter()

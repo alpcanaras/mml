@@ -9,14 +9,15 @@ Steps
 
 Usage: python -m video.sumbreak_moves recording.mp4
 """
-import json
+import math
 import sys
 
 import cv2
 import numpy as np
 
 from readers.common import detect_game, ocr_slots
-from readers.games import read_sumbreak, sumbreak_value
+from readers.games import read_sumbreak, sumbreak_tiles, sumbreak_value, tile_text
+from solvers.sumbreak import merge
 
 STEP = 3            # look at every 3rd frame (20 per second for a 60 fps recording)
 STABLE = 3          # samples a board must stay unchanged before it counts
@@ -38,10 +39,12 @@ def cell_signature(rgb, centers, radius):
     return tuple(sig)
 
 
-def read_values(rgb, centers, sig, half):
-    keys = sorted(centers)
-    rects = [(int(centers[k][0] - half), int(centers[k][1] - half), 2 * half, 2 * half)
-             for k, s in zip(keys, sig) if s is not None]
+def read_values(rgb, centers, sig):
+    tiles = sumbreak_tiles(rgb)
+    if not tiles:
+        return [None if s is None else "?" for s in sig]
+    rects = [tile_text(min(tiles, key=lambda t: math.dist(t[:2], centers[k])))
+             for k, s in zip(sorted(centers), sig) if s is not None]
     texts = ocr_slots(rgb, rects, mode="any")
     out, it = [], iter(texts)
     for s in sig:
@@ -78,19 +81,18 @@ def track(path):
             centers = info["centers"]
             rows, cols = len(puzzle["grid"]), len(puzzle["grid"][0])
             pitch = abs(centers[(0, 1)][0] - centers[(0, 0)][0])
-            radius, half = int(0.10 * pitch), int(0.17 * pitch)
+            radius = int(0.10 * pitch)
         sig = cell_signature(rgb, centers, radius)
         run = run + 1 if sig == last_sig else 1
         last_sig = sig
         if run == STABLE and (not accepted or accepted[-1]["sig"] != sig) and any(sig):
             t = (frame_no - (STABLE - 1) * STEP) / fps
-            vals = read_values(rgb, centers, sig, half)
+            vals = read_values(rgb, centers, sig)
             accepted.append({"t": round(t, 2), "sig": sig, "board": vals})
     return accepted, rows, cols
 
 
 def legal_swipes(board, rows, cols):
-    from solvers.sumbreak import merge
     for i, a in enumerate(board):
         if a is None:
             continue
@@ -122,6 +124,16 @@ def swipes_between(a, b, rows, cols, depth=3):
 def interpret(boards, rows, cols):
     """Turn the list of steady boards into events: swipe, undo (n steps), reset.
     Boards that fit nothing are animation frames and are skipped."""
+    def tiles_on(board):
+        return sum(v is not None for v in board)
+
+    def unreadable(board):
+        return any(isinstance(v, str) and v.startswith("?") for v in board)
+
+    while boards and unreadable(boards[0]["board"]):
+        boards = boards[1:]
+    if not boards:
+        return []
     history = [boards[0]["board"]]          # positions the player has been in, for Undo
     events = [{"t": boards[0]["t"], "kind": "start", "board": boards[0]["board"]}]
     first_skip = None                       # first unexplained board after the latest event
@@ -129,7 +141,7 @@ def interpret(boards, rows, cols):
         cur, new = history[-1], b["board"]
         if new == cur:
             continue
-        if any(isinstance(v, str) and v.startswith("?") for v in new):   # unreadable: animation or end screen
+        if unreadable(new):                 # animation or end screen
             first_skip = first_skip or b["t"]
             continue
         path = swipes_between(cur, new, rows, cols)
@@ -158,6 +170,12 @@ def interpret(boards, rows, cols):
             history = history[:len(history) - back]
             events.append({"t": b["t"], "kind": "undo", "steps": back, "board": new})
             continue
+        if tiles_on(new) > tiles_on(history[0]):
+            # A recording can start in the middle of a game (2026-12-26). More tiles than its first
+            # board: the player went back to a position from before the recording.
+            events.append({"t": b["t"], "kind": "reset", "board": new})
+            history, first_skip = [new], None
+            continue
         # otherwise: an animation frame (merge or undo in progress), skip it
         if first_skip is None:
             first_skip = b["t"]
@@ -165,7 +183,8 @@ def interpret(boards, rows, cols):
     tiles = [i for i, v in enumerate(last) if v is not None]
     if len(tiles) == 2 and any(nxt for _, nxt in legal_swipes(last, rows, cols)):
         # the winning merge is hidden by the end-of-game animation
-        events.append({"t": first_skip or boards[-1]["t"], "kind": "win", "value": sum(last[i] for i in tiles)})
+        events.append({"t": first_skip or boards[-1]["t"], "kind": "win", "tiles": [last[i] for i in tiles],
+                       "value": merge(*(last[i] for i in tiles))})
     return events
 
 
@@ -188,5 +207,5 @@ if __name__ == "__main__":
         elif what == "undo":
             what = f"undo x{e['steps']}"
         elif what == "win":
-            what = f"last merge -> {e['value']} (win)"
+            what = f"last merge {e['tiles'][0]} and {e['tiles'][1]} -> {e['value']} (win)"
         print(f"{e['t']:6.2f}s  {what:36s} {show(e['board'], cols) if 'board' in e else ''}")

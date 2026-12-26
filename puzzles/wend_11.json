@@ -1,0 +1,29 @@
+{
+  "game": "wend",
+  "source": "samples/wend_11_video_frame.png",
+  "grid": [
+    "NEMEER",
+    "TO#MPI",
+    "N##ASN",
+    "OMA##E",
+    "IBS#OP",
+    "TIHAKE"
+  ],
+  "lengths": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "human_seconds": 23,
+  "note": "daily Wend #200, 2026-12-25; frame of a screen recording (296x640); solved by the player in 0:23 (today's average 1:03). A second cover exists with NEPO instead of OPEN; OPEN is the more common word",
+  "expected_words": [
+    "AMBITION",
+    "ASPIRE",
+    "MEMENTO",
+    "OPEN",
+    "SHAKE"
+  ],
+  "expected_from": "the player's finished board in the recording"
+}

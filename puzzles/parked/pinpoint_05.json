@@ -1,0 +1,23 @@
+{
+  "game": "pinpoint",
+  "number": 969,
+  "date": "2026-12-25",
+  "source": "screen recording (296x640), frames not saved",
+  "clues": [
+    "Horse",
+    "Bag",
+    "Card",
+    "Wrap",
+    "From above (unexpected blessing)"
+  ],
+  "answer": "Words that come after \"gift\"",
+  "human_wrong_guesses": [
+    "race",
+    "back",
+    "gane",
+    "up",
+    "comibg"
+  ],
+  "human_clues_used": 5,
+  "note": "not solved by the player: all five clues shown"
+}

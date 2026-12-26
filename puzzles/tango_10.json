@@ -1,0 +1,81 @@
+{
+  "game": "tango",
+  "source": "samples/tango_10_video_frame.png",
+  "grid": [
+    "SSMS..",
+    "M.....",
+    "S.....",
+    "S.....",
+    "......",
+    "......"
+  ],
+  "constraints": [
+    [
+      1,
+      1,
+      1,
+      2,
+      "x"
+    ],
+    [
+      1,
+      1,
+      2,
+      1,
+      "x"
+    ],
+    [
+      2,
+      2,
+      2,
+      3,
+      "x"
+    ],
+    [
+      2,
+      2,
+      3,
+      2,
+      "x"
+    ],
+    [
+      3,
+      3,
+      3,
+      4,
+      "x"
+    ],
+    [
+      3,
+      3,
+      4,
+      3,
+      "x"
+    ],
+    [
+      4,
+      4,
+      4,
+      5,
+      "="
+    ],
+    [
+      4,
+      4,
+      5,
+      4,
+      "x"
+    ]
+  ],
+  "human_seconds": 35,
+  "note": "daily Tango #809, 2026-12-25; frame of a screen recording (296x640); solved by the player in 0:35 without a mistake (today's average 1:32)",
+  "expected": [
+    "SSMSMM",
+    "MSMMSS",
+    "SMSMSM",
+    "SSMSMM",
+    "MMSMSS",
+    "MMSSMS"
+  ],
+  "expected_from": "the player's finished board in the recording"
+}

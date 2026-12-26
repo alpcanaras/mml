@@ -46,7 +46,53 @@ def find_board(rgb):
     if abs(x - (W - x - w)) > 0.01 * W and abs(W - 2 * margin - h) < abs(w - h):
         x, w = margin, W - 2 * margin
     t = max(2, w // 200)                    # step inside the frame line
-    return x + t, y + t, w - 2 * t, h - 2 * t
+    return inside_frame_line(g, x, y, w, h) or (x + t, y + t, w - 2 * t, h - 2 * t)
+
+
+def inside_frame_line(g, x, y, w, h):
+    """The area inside the frame line, from the rough outline (x, y, w, h), or None if the line is
+    not clear. The outline lies a few pixels outside the line. That is a lot in a small picture,
+    where the outline can also run on into the buttons under the board. So the line itself is
+    looked for: left and right next to the outline, then top and bottom as two lines that are as
+    far apart as the board is wide, because every board is square. It is looked for from the
+    outside, where there is always light paper; inside, a shaded cell can touch it (Tango)."""
+    W = g.shape[1]
+    near = max(6, round(0.04 * w))
+
+    def edges(p, start, stop):
+        """Where light paper ends in a profile of grey levels: (contrast, first dark place,
+        first place behind the line)."""
+        out = []
+        for i in range(max(start, 3), min(stop, len(p) - 3)):
+            light, dark = np.median(p[i - 3:i]), p[i:i + 3].min()
+            cut = (light + dark) / 2
+            if light - dark >= 8 and p[i - 1] > cut >= p[i]:
+                # frame lines are thin and grey, or twice as thick and dark (Wend, Mini Sudoku)
+                j, thick = i, max(1, round((0.012 if dark < 130 else 0.005) * W))
+                while j < i + thick and p[j] < cut:
+                    j += 1
+                out.append((light - dark, i, j))
+        return out
+
+    def both(p, start, stop):
+        """The same from the two ends of the profile, as places in it."""
+        n = len(p)
+        return edges(p, start, stop), [(c, n - i, n - j) for c, i, j in edges(p[::-1], n - stop, n - start)]
+
+    middle = np.median(g[y + h // 4:y + 3 * h // 4], axis=0)
+    left, right = both(middle, x - 2, x + near)[0], both(middle, x + w - near, x + w + 2)[1]
+    if not left or not right:
+        return None
+    (_, out0, x0), (_, out1, x1) = max(left), max(right)
+    level = np.median(g[:, out0 + w // 4:out1 - w // 4], axis=1)
+    tops, bottoms = both(level, y - 2, y + h + 2)
+    slack = max(2, round(0.01 * w))
+    pairs = [(min(t[0], b[0]), t[2], b[2]) for t in tops for b in bottoms
+             if abs((b[1] - t[1]) - (out1 - out0)) <= slack]
+    if not pairs:
+        return None
+    _, y0, y1 = max(pairs)
+    return x0, y0, x1 - x0, y1 - y0
 
 
 def inside_frame(rgb, box, dark=120, limit=0.03):
@@ -108,7 +154,9 @@ def run_ocr(image_path, rect=None):
     return [json.loads(line) for line in out.splitlines() if line.strip()]
 
 
-FIX_DIGITS = {"O": "0", "o": "0", "I": "1", "l": "1", "|": "1", "S": "5", "B": "8", "Z": "2", "z": "2"}
+SMALL_TEXT = 24        # characters less tall than this (pixels) are enlarged before they are cut out
+FIX_DIGITS = {"O": "0", "o": "0", "I": "1", "l": "1", "|": "1", "S": "5", "B": "8", "Z": "2", "z": "2",
+              "A": "4"}
 FIX_LETTERS = {"0": "O", "1": "I", "|": "I", "5": "S", "8": "B", "2": "Z"}
 
 
@@ -119,10 +167,18 @@ def glyph(rgb, rect, invert=False, height=64):
         g = 255 - g
     if int(g.max()) - int(g.min()) < 60:
         return None
-    ink = g < (int(g.min()) + int(g.max())) // 2
+    middle = (int(g.min()) + int(g.max())) // 2
+    ink = g < middle
     ys, xs = np.nonzero(ink)
     if len(xs) < 8:
         return None
+    tall = ys.max() - ys.min() + 1
+    if tall < SMALL_TEXT:
+        # Text in a small picture (a video frame): enlarge the grey levels, then cut out the ink.
+        # The other way round keeps the stair-steps of the pixels, and an 8 is read as a B.
+        g = cv2.resize(g, None, fx=height / tall, fy=height / tall, interpolation=cv2.INTER_CUBIC)
+        ink = g < middle
+        ys, xs = np.nonzero(ink)
     sub = np.where(ink[ys.min():ys.max() + 1, xs.min():xs.max() + 1], 0, 255).astype(np.uint8)
     scale = height / sub.shape[0]
     w = max(4, int(sub.shape[1] * scale))

@@ -8,7 +8,7 @@
 | Zip | one continuous drag | 1 drag, 16 corner points (27 on a 7x7 HARD board) | 18 s (7x7 HARD, 2026-12-11) |
 | Patches | drag per rectangle, corner to opposite corner, from any corner | 6 drags | 6 s |
 | Wend | drag per word, first letter to last | 5 drags | 15 s |
-| Sumbreak | swipe a tile onto its neighbour; result lands where the swipe ends | 8 swipes (3x3), 15 swipes (4x4) | 41 s (4x4, 2026-12-11) |
+| Sumbreak | swipe a tile onto its neighbour; result lands where the swipe ends | 8 swipes (3x3), 15 (4x4), 24 (5x5) | 41 s (4x4, 2026-12-11) |
 | Crossclimb | type words on the keyboard, drag rows to reorder | - | 28 s |
 | Pinpoint | type a guess on the keyboard | - | - |
 
@@ -27,6 +27,8 @@
   2026-12-16: a swipe that began 0.12 s after the previous merge's animation ended (0.32 s after
   that swipe began) counted. 2026-12-17: 0.03 s after it ended (0.23 s after) counted too, on other tiles. Whether those two were one stroke can't be seen: screen recordings
   don't show touches. Needs a deliberate try on the phone.
+  2026-12-25: three merges in a row, each starting from the tile that had just landed, began 0.30 and
+  0.29 s apart; another such pair about 0.25 s apart. So a chain on one tile counts at that speed too.
 
 ## Answered
 - Mini Sudoku (2026-12-11): cell first, then the digit. A digit cannot be picked first and
@@ -196,6 +198,33 @@
   (LAWN). Data in `puzzles/parked/crossclimb_06.json`.
 - Pinpoint #967: 3 guesses (average 3): Pan, Nike, Demeter. Both wrong guesses followed the everyday
   meaning of the clue. Data in `puzzles/parked/pinpoint_04.json`.
+
+## Seen on 2026-12-25 and 2026-12-26 (five screenshots and three recordings, 296x640)
+- Sumbreak #38 (25 December): the first 5x5, 25 numbers, no wildcards, total 256. 0:18 (average 1:02),
+  no undo, 24 swipes.
+- Sumbreak, 26 December: 3 columns x 4 rows. The first '+2' wildcards (three), the first 3s, and the
+  first total that is not a power of two (26). 0:35 with one reset.
+  - It has to end on a wildcard: in all 3,024 winning orders the three '+2' go on a 1, on a 4 and last
+    on the 24. On the six earlier boards with wildcards the last swipe had to be two equal numbers.
+  - The player got stuck once with two 12s that did not touch and a '+2' between them; four undos.
+  - Swiping a 3 onto a 2 shows "Numbers must be identical" and a "≠"; the board stays as it was.
+- Sumbreak circles: every time a number doubles, its circle grows by the same step. Diameter in % of
+  the screen width:
+  - 3 columns: 11.0 for a 1, +2.3 per doubling. 4 columns: 8.9 and +1.6. 5 columns: 8.8 and about +1.
+  - A 3 is on the same line, between 2 and 4 (14.7 with 3 columns).
+  - Wildcards all have one size (15.2 with 3 columns, 11.8 with 4) and one colour, purple.
+- Zip bonus puzzle, 25 December: 7x7, 17 numbers, 8 of them hidden. One answer. 0:09.
+- Queens #969, 25 December: the regions draw a Christmas tree.
+- Mini Sudoku: a wrong digit shows "This cell is incorrect".
+- Times (average that day):
+  - 25 December: Wend #200 0:23 (1:03), Patches #283 0:15 (0:46), Zip #648 0:19 (0:46), Mini Sudoku #501
+    1:57 (1:49), Tango #809 0:35 (1:32), Queens #969 0:18 (1:29), Crossclimb #969 0:37 (1:22).
+  - 26 December: Patches #284 0:36 (1:00), Zip #649 0:58 (1:09), Mini Sudoku #502 1:51 (2:51), Tango #810
+    0:38 (1:07), Queens #970 0:35 (1:36), Crossclimb #970 0:38 (1:49).
+  - Pinpoint #969 and #970: not solved, all five clues shown. Data for both days' Crossclimb and Pinpoint
+    in `puzzles/parked/`.
+- 12 of these 15 boards have a finished screen, and all 12 = solver. Wend #201 has none; both Sumbreak
+  answers were replayed to one tile.
 
 ## Win signals
 - Queens: crowns turn gold; Reset / Undo / Hint grey out.

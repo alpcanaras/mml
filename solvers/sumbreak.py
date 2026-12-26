@@ -21,9 +21,10 @@ Two ways to find the swipes:
             Covers every wildcard, but can take seconds on 5x5 and larger, so it
             only runs for '-N' and '/N' wildcards (never seen on a real board yet).
 
-solve() tries pairing first, then search. Either way the swipes are then put in an order
-that moves the pointer little between them (a merge tree allows many orders); after
-pairing, a second search also looks for a shorter route over the other ways to win.
+solve() tries pairing first, then search if the board has a '-N' or '/N' wildcard. The
+swipes are then put in an order that moves the pointer little between them (a merge tree
+allows many orders); after pairing, a second search also looks for a shorter route over
+the other ways to win.
 The swipes are replayed under the rules before they are returned.
 """
 import math
@@ -335,9 +336,10 @@ def shortest(grid, moves, keep=20, max_cells=16):
     can be shorter still. Every answer has the same number of swipes, so this goes swipe by
     swipe over all orders at once and keeps the `keep` boards reached with the least travel
     that can still be won (checked with pairing()): a beam search.
-    keep=20 takes about 15 ms (worst 45) and found the shortest route on 11 of 12 real boards;
-    40 found it on all 12. Does not start above `max_cells` squares: there, showing that one
-    board is lost can take seconds."""
+    keep=20 takes about 15 ms (worst 45) and found the shortest route on 13 of 14 real boards;
+    40 found it on all 14. Does not start above `max_cells` squares: there, showing that one
+    board is lost can take seconds. (Trying every order, or going on above 16 squares: see
+    notes/solvers.md, 2026-12-26. Both cost more time than they save.)"""
     rows, cols = len(grid), len(grid[0])
     n = rows * cols
     if n > max_cells:
@@ -422,7 +424,9 @@ def solve(grid, guided=True):
     cols = len(grid[0])
     tree = pairing(grid)
     paired = tree is not None
-    if tree is None:                               # '-N' or '/N' wildcards (or no answer)
+    if tree is None:
+        if not any(isinstance(v, str) and v[0] in "-/" for row in grid for v in row):
+            return None                            # pairing covers these boards: there is no answer
         moves = search(grid, guided)
         if moves is None:
             return None

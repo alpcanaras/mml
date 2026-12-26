@@ -58,9 +58,14 @@ def find_board(gray: np.ndarray) -> tuple[int, int, int, int]:
 def find_size(gray: np.ndarray, box, n_min=4, n_max=14) -> int:
     """Largest N whose predicted grid lines are all actually dark lines."""
     x, y, w, h = box
-    inner = gray[y:y + h, x:x + w] < 128
-    col_profile = inner.mean(axis=0)   # fraction of dark pixels in each column
-    row_profile = inner.mean(axis=1)
+    inner = gray[y:y + h, x:x + w]
+    # A line is clearly darker than the brightest pixel close by. A fixed grey level is not enough:
+    # in a small picture the thin lines are only mid-grey (138 on 2026-12-25).
+    k = 2 * max(2, round(0.01 * w)) + 1
+    bright = cv2.dilate(inner, np.ones((k, k), np.uint8))
+    line = inner < 0.75 * bright
+    col_profile = line.mean(axis=0)    # fraction of line pixels in each column
+    row_profile = line.mean(axis=1)
 
     def lines_present(profile, n):
         size = len(profile)

@@ -1,0 +1,43 @@
+{
+  "game": "sumbreak",
+  "source": "samples/sumbreak_14_video_frame.png",
+  "grid": [
+    [
+      2,
+      1,
+      1,
+      1,
+      2
+    ],
+    [
+      8,
+      1,
+      2,
+      1,
+      2
+    ],
+    [
+      16,
+      1,
+      1,
+      1,
+      8
+    ],
+    [
+      16,
+      32,
+      64,
+      16,
+      8
+    ],
+    [
+      16,
+      32,
+      8,
+      8,
+      8
+    ]
+  ],
+  "human_seconds": 18,
+  "note": "daily Sumbreak #38, 2026-12-25: the first 5x5 board, 25 numbers, no wildcards, total 256; frame of a screen recording (296x640); solved by the player in 0:18 without a mistake (today's average 1:02)"
+}

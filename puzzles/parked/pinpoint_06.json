@@ -1,0 +1,23 @@
+{
+  "game": "pinpoint",
+  "number": 970,
+  "date": "2026-12-26",
+  "source": "screen recording (296x640), frames not saved",
+  "clues": [
+    "Month: September",
+    "Day: Wednesday",
+    "Planet: Venus",
+    "Country: Zimbabwe",
+    "Element: Zirconium (after Zinc)"
+  ],
+  "answer": "Last alphabetically in their group",
+  "human_wrong_guesses": [
+    "9",
+    "middle",
+    "idk",
+    "idkk",
+    "zn"
+  ],
+  "human_clues_used": 5,
+  "note": "not solved by the player: all five clues shown"
+}
